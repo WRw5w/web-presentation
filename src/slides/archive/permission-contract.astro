@@ -1,0 +1,13 @@
+---
+import Slide from '@/components/Slide.astro';
+import { media } from '@/lib/media.js';
+const { initial } = Astro.props;
+---
+
+<Slide title="ForeAgent 只拥有预算分配权，不拥有最终裁决权" section="06 / OUR SYSTEM" initial={initial}>
+  <div class="slide-body integration-contract-layout" data-audit-bound>
+    <div class="title-row"><div><p class="eyebrow reasoning-text">BACK TO OUR SYSTEM / PERMISSION CONTRACT</p><h2>ForeAgent 只拥有预算分配权，<br>不拥有<span class="failure-text">最终裁决权</span></h2></div><p class="title-note">论文给出能力证据；<br>系统负责限制它的权限。</p></div>
+    <figure class="paper-diagram-frame contract-map-frame"><img src={media("assets/flows/09-paper-to-system-contract.svg")} alt="ForeAgent 推理平面与真实执行控制面的权限接入契约"></figure>
+    <div class="contract-footer"><span>只接 Improve</span><i></i><span>预测失败 ≠ Goal 失败</span><i></i><strong>真实 evaluator 写回 Journal</strong></div>
+  </div>
+</Slide>

@@ -1,0 +1,22 @@
+---
+import Slide from '@/components/Slide.astro';
+import ZoomSurface from '@/components/ZoomSurface.astro';
+import { media } from '@/lib/media.js';
+const { initial } = Astro.props;
+---
+
+<Slide title="理想 Agent Team 的长期生命周期" section="03 / AGENT ARCHITECTURE" class="original-flow-slide" initial={initial}>
+  <div class="slide-body flow-slide-body">
+    <div class="title-row" data-audit-bound>
+      <div><p class="eyebrow reasoning-text">FLOW 05 · Persistent Lifecycle</p><h2>持久状态保存事实，但不会自己行动</h2></div>
+      <p class="title-note">看板、后台 worker、idle 和死亡边界<br>要放在同一个生命周期里理解。</p>
+    </div>
+    <ZoomSurface class="svg-zoom-surface" maxScale={4.2} audit cameras={[
+        { x: 0, y: 0, scale: 1, label: "生命周期全图" },
+        { x: 0, y: 500, scale: 3, label: "第一次放大 3× · 之后手动拖动" },
+    ]}>
+      <div class="diagram-world svg-world"><img src={media("assets/flows/05-lifecycle.svg")} alt="原始持久生命周期流程图"></div>
+      <div class="camera-badge mono"></div>
+    </ZoomSurface>
+  </div>
+</Slide>

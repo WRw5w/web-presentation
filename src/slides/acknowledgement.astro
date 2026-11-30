@@ -1,0 +1,30 @@
+---
+import Slide from '@/components/Slide.astro';
+import { media } from '@/lib/media.js';
+const { initial } = Astro.props;
+---
+
+<Slide title="感谢聆听" section="09 / ACKNOWLEDGEMENTS" class="institution-cover institution-thanks" clean initial={initial}>
+  <div class="institution-accent" aria-hidden="true"></div>
+  <header class="institution-header">
+    <div class="swpu-wordmark" aria-label="西南石油大学">
+      <img class="swpu-official-logo" src={media("assets/swpu-official-logo.png")} alt="西南石油大学官方校标">
+    </div>
+    <div class="institution-type mono"><span>ACKNOWLEDGEMENTS</span><b>2026</b></div>
+  </header>
+  <div class="thanks-center" data-audit-bound>
+    <p class="institution-kicker mono">AUTO RESEARCH × FOREAGENT</p>
+    <h1>感谢聆听</h1>
+    <p class="thanks-title-en">THANK YOU FOR YOUR ATTENTION</p>
+    <p class="thanks-subtitle">感谢王志文老师的指导，也感谢团队同学在实验、比赛与讨论中的协作。</p>
+    <div class="thanks-rule"><i></i><span>敬请批评指正</span><i></i></div>
+    <a class="thanks-email" href="mailto:3183879036@qq.com">3183879036@qq.com</a>
+  </div>
+  <div class="thanks-footer" data-audit-bound><span>科研主线</span><b>Auto Research 架构优化</b><i></i><span>实践主线</span><b>算法竞赛与 Kaggle</b></div>
+  <svg class="institution-skyline" viewBox="0 0 1600 260" aria-hidden="true">
+    <path d="M0 224H1600M90 224V176H220V224M128 176V136H182V176M390 224V162H478V224M412 162V124H455V162M612 224V190H770V224M654 190V150H724V190M936 224V168H1060V224M976 168V116H1020V168M1200 224V184H1324V224M1232 184V142H1290V184"/>
+    <path d="M1324 224L1410 62L1496 224M1360 224L1410 130L1460 224M1410 62V224M1382 116H1438M1358 162H1462"/>
+    <path d="M1410 62C1444 40 1474 42 1504 58" class="skyline-signal"/>
+  </svg>
+  <div class="institution-page mono">SWPU · 31</div>
+</Slide>

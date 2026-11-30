@@ -1,0 +1,47 @@
+---
+import Slide from '@/components/Slide.astro';
+import ZoomSurface from '@/components/ZoomSurface.astro';
+import { media } from '@/lib/media.js';
+const { initial } = Astro.props;
+---
+
+<Slide title="从一个朴素需求开始" section="02 / FLOWCHART" class="original-flow-slide" initial={initial}>
+  <div class="slide-body flow-slide-body">
+    <div class="title-row" data-audit-bound>
+      <div><p class="eyebrow">FLOW 01 · 起点</p><h2>从比赛需求，走到 <span class="accent-observer">Agent Loop</span></h2></div>
+      <p class="title-note">恢复 V1 的横向旅程构图：<br>三个起点汇入同一条实践路线。</p>
+    </div>
+    <ZoomSurface class="origin-surface" audit cameras={[
+        { x: 0, y: 0, scale: 1, label: "全局旅程" },
+        { x: 520, y: -35, scale: 1.25, label: "三个起点与王老师 idea" },
+        { x: 0, y: 35, scale: 1.32, label: "标准化评测" },
+        { x: -460, y: -75, scale: 1.35, label: "手搓 Agent Loop" },
+    ]}>
+      <div class="diagram-world origin-world">
+        <svg class="diagram-lines" viewBox="0 0 1440 560" aria-hidden="true">
+          <defs><marker id="origin-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#0369a1"/></marker></defs>
+          <path d="M275 145 C350 145 365 260 440 260" class="line muted-line"/>
+          <path d="M275 260 H440" class="line muted-line"/>
+          <path d="M275 375 C350 375 365 260 440 260" class="line muted-line"/>
+          <path d="M620 260 H700" class="line observer-line" marker-end="url(#origin-arrow)"/>
+          <path d="M860 260 H930" class="line observer-line" marker-end="url(#origin-arrow)"/>
+          <path d="M1090 260 H1150" class="line observer-line" marker-end="url(#origin-arrow)"/>
+          <path d="M1230 315 V375" class="line observer-line" marker-end="url(#origin-arrow)"/>
+          <path d="M1150 430 H1080" class="line observer-line" marker-end="url(#origin-arrow)"/>
+        </svg>
+        <div class="origin-cluster-label mono">PERSONAL START</div>
+        <div class="diagram-node node-soft" style="left:70px;top:90px" data-focus="370,120,1.7"><small>起点 01</small><strong>基础不太好</strong></div>
+        <div class="diagram-node node-soft" style="left:70px;top:205px" data-focus="370,20,1.7"><small>起点 02</small><strong>Kaggle-like 比赛</strong></div>
+        <div class="diagram-node node-soft teacher-idea-node" style="left:70px;top:320px" data-focus="370,-80,1.7"><small>起点 03</small><strong>王老师的 idea</strong></div>
+        <div class="diagram-node node-observer node-wide" style="left:440px;top:205px" data-focus="160,20,1.6"><small>明确目标 + 即时反馈</small><strong>自动训练 / 刷 Kaggle</strong></div>
+        <div class="diagram-node node-observer" style="left:700px;top:205px"><small>Benchmark</small><strong>MLE-bench</strong></div>
+        <div class="diagram-node node-failure" style="left:930px;top:205px"><small>现实约束</small><strong>大多闭源</strong></div>
+        <div class="diagram-node node-reasoning" style="left:1150px;top:205px"><small>于是</small><strong>手搓实现</strong></div>
+        <div class="diagram-node node-reasoning" style="left:1150px;top:375px"><small>Learning</small><strong>Claude Code</strong></div>
+        <div class="diagram-node node-evidence final-node" style="left:860px;top:375px" data-focus="-330,-120,1.65"><small>真正的问题</small><strong>理解 Agent Loop</strong></div>
+        <img class="origin-note origin-note-large" src={media("../materials/images/01_project_brief_stitched_key_messages.png")} alt="拼接后的王老师 Autoresearch 与 deep research 分工核心讨论截图">
+      </div>
+      <div class="camera-badge mono"></div>
+    </ZoomSurface>
+  </div>
+</Slide>

@@ -1,0 +1,20 @@
+---
+import Deck from '../../components/Deck.astro';
+import { slideOrder } from '../../slides/order.js';
+
+const files = import.meta.glob('../../slides/*.astro', { eager: true, import: 'default' });
+const registered = new Set(slideOrder);
+if (registered.size !== slideOrder.length || registered.size !== Object.keys(files).length) {
+  throw new Error('Slide order must list every slide file exactly once.');
+}
+
+const slides = slideOrder.map((id) => {
+  const Slide = files[`../../slides/${id}.astro`];
+  if (!Slide) throw new Error(`Slide listed in order.js was not found: ${id}`);
+  return Slide;
+});
+---
+
+<Deck>
+  {slides.map((Slide, index) => <Slide initial={index === 0} />)}
+</Deck>

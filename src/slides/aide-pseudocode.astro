@@ -1,0 +1,28 @@
+---
+import Slide from '@/components/Slide.astro';
+const { initial } = Astro.props;
+---
+
+<Slide title="AIDE：Draft 与 Improve 循环伪代码" section="04 / SEARCH LOOP" class="loop-code-slide" initial={initial}>
+  <div class="slide-body loop-code-layout" data-audit-bound>
+    <div class="title-row">
+      <div><p class="eyebrow reasoning-text">PSEUDOCODE · SEARCH LOOP</p><h2>先生成多个 Draft，再持续接受更优解</h2></div>
+      <p class="title-note">保留现场写法；<br>用批改模式直接圈画变量与循环。</p>
+    </div>
+    <div class="loop-code-stage">
+      <div class="code-window-head"><span></span><span></span><span></span><b>search_loop.py</b></div>
+      <pre><code><span class="code-name">draft</span> = <span class="code-number">5</span>
+<span class="code-name">gen</span> = <span class="code-call">build_gen</span>()
+<span class="code-name">start</span>=<span class="code-null">NULL</span>
+
+<span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-call">range</span>(draft):
+    start=<span class="code-call">max</span>(start,<span class="code-call">step</span>(gen))
+
+<span class="code-keyword">while</span>(<span class="code-number">1</span>):
+    temp=<span class="code-call">step</span>(start)
+    <span class="code-keyword">if</span> temp&gt;start:
+        start=temp</code></pre>
+      <div class="code-reading"><span>01 · Draft × 5</span><i>→</i><span>02 · 选择当前最优</span><i>→</i><span>03 · Improve 直到不再提升</span></div>
+    </div>
+  </div>
+</Slide>

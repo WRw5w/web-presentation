@@ -1,0 +1,40 @@
+---
+interface Camera {
+  label: string;
+  x: number;
+  y: number;
+  scale: number;
+}
+
+interface Props {
+  as?: 'div' | 'figure';
+  class?: string;
+  cameras: Camera[];
+  minScale?: number;
+  maxScale?: number;
+  audit?: boolean;
+  foreagent?: boolean;
+}
+
+const {
+  as: Tag = 'div', class: classes, cameras, minScale, maxScale, audit, foreagent,
+} = Astro.props;
+
+if (!cameras.length || cameras.some(({ label, x, y, scale }) =>
+  !label || !Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(scale) || scale <= 0
+)) {
+  throw new Error(`Invalid camera presets for ${classes ?? 'ZoomSurface'}`);
+}
+---
+
+<Tag
+  class:list={[classes, 'zoom-surface']}
+  data-zoomable=""
+  data-cameras={JSON.stringify(cameras)}
+  data-min-scale={minScale}
+  data-max-scale={maxScale}
+  data-audit-bound={audit ? '' : undefined}
+  data-foreagent={foreagent ? '' : undefined}
+>
+  <slot />
+</Tag>

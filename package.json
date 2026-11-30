@@ -1,0 +1,18 @@
+{
+  "name": "auto-research-presentation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "npm run build && node web_presentation_white_figures/test-interactions.mjs",
+    "pages:prepare": "npm run build && node scripts/prepare-pages.mjs"
+  },
+  "dependencies": {
+    "astro": "7.4.13"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.1"
+  }
+}

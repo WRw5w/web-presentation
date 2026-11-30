@@ -1,0 +1,12 @@
+---
+import Slide from '@/components/Slide.astro';
+import { media } from '@/lib/media.js';
+const { initial } = Astro.props;
+---
+
+<Slide title="模型变大只带来缓慢增益" section="05 / PAPER EVIDENCE" class="paper-figure-slide" initial={initial}>
+  <div class="slide-body paper-figure-layout" data-audit-bound>
+    <div class="figure-copy"><p class="eyebrow uncertain-text">03 / SCALING LAW</p><h2>模型变大有帮助，<br>但<span>规模不是主要答案</span></h2><p>Qwen 系列随规模只有缓慢提升；真正明显的跃迁来自 DeepSeek 的 Thinking 模式。系统需要的是推理过程，而不只是更大的参数量。</p><div class="figure-verdict"><b>61.3%</b><span>DeepSeek-V3.2-Thinking<br>显著高于同图普通模型</span></div></div>
+    <figure class="paper-plot"><img src={media("assets/paper-figures/analysis-03.png")} alt="模型规模与成对偏好准确率的关系"></figure>
+  </div>
+</Slide>

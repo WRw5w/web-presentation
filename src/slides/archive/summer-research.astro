@@ -1,0 +1,36 @@
+---
+import Slide from '@/components/Slide.astro';
+const { initial } = Astro.props;
+---
+
+<Slide title="优化 Auto Research 架构" section="08 / SUMMER PLAN" class="summer-plan-slide" initial={initial}>
+  <div class="slide-body summer-plan-layout" data-audit-bound>
+    <div class="title-row">
+      <div><p class="eyebrow reasoning-text">SUMMER PLAN · RESEARCH</p><h2>优化 <span class="accent-reasoning">Auto Research</span> 架构，再由证据决定方向</h2></div>
+      <p class="title-note">先读论文、改架构；<br>再根据王老师的意见选择路径。</p>
+    </div>
+    <div class="research-decision-flow" aria-label="科研方向决策流程">
+      <svg class="summer-flow-lines" viewBox="0 0 1448 626" aria-hidden="true">
+        <defs><marker id="summer-research-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z"/></marker></defs>
+        <path d="M724 92V132" marker-end="url(#summer-research-arrow)"/>
+        <path d="M724 232V270H260V320" marker-end="url(#summer-research-arrow)"/>
+        <path d="M724 232V270H1110V310" marker-end="url(#summer-research-arrow)"/>
+        <path d="M1110 410V438H875V458" marker-end="url(#summer-research-arrow)"/>
+        <path d="M1110 410V438H1130V458" marker-end="url(#summer-research-arrow)"/>
+        <path d="M1230 500H1245" marker-end="url(#summer-research-arrow)"/>
+      </svg>
+      <article class="summer-node research-root"><span>START</span><strong>阅读相关论文 · 优化 Auto Research 架构</strong><p>暑假上午与晚上持续推进科研</p></article>
+      <article class="summer-node summer-decision research-decision-one"><span>判断 01</span><strong>老师认为该方向容易产出成果吗？</strong></article>
+      <div class="summer-branch-label branch-yes-one">是</div>
+      <div class="summer-branch-label branch-no-one">否</div>
+      <article class="summer-node summer-outcome research-deepen"><span>方向 A</span><strong>继续围绕该方向深入研究</strong><p>把架构优化沉淀为可验证成果</p></article>
+      <article class="summer-node summer-decision research-decision-two"><span>判断 02</span><strong>老师是否有其他方向指导？</strong></article>
+      <div class="summer-branch-label branch-yes-two">是</div>
+      <div class="summer-branch-label branch-no-two">否</div>
+      <article class="summer-node summer-outcome research-follow"><span>方向 B</span><strong>跟随老师的指导</strong><p>开展其他研究方向</p></article>
+      <article class="summer-node summer-platform research-platform"><span>PLATFORM</span><strong>保留 Auto Research 工具</strong><p>作为后续实验平台</p></article>
+      <article class="summer-node summer-kaggle research-kaggle"><span>PRACTICE</span><strong>使用项目参加 Kaggle</strong><p>积累项目与实验经验</p></article>
+    </div>
+    <div class="summer-plan-foot"><span class="mono">DECISION RULE</span><strong>方向服从可产出的证据，也服从老师的研究判断。</strong></div>
+  </div>
+</Slide>

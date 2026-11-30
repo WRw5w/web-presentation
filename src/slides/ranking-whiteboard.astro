@@ -1,0 +1,19 @@
+---
+import Slide from '@/components/Slide.astro';
+const { initial } = Astro.props;
+---
+
+<Slide title="现场手推 Pairwise 排序" section="04 / SEARCH LOOP" class="whiteboard-slide sorting-whiteboard-slide" whiteboard initial={initial}>
+  <div class="slide-body whiteboard-layout">
+    <div class="title-row" data-audit-bound>
+      <div><p class="eyebrow reasoning-text">LIVE WHITEBOARD · PAIRWISE SORTING</p><h2>现场手推：从多个候选里得到 <span class="accent-reasoning">Top-1</span></h2></div>
+      <p class="title-note">进入本页自动开启批改模式；<br>手动画比较、晋级与保留分支。</p>
+    </div>
+    <div class="whiteboard-surface sorting-whiteboard-surface" data-audit-bound>
+      <span class="whiteboard-corner whiteboard-corner-top">PAIRWISE RANKING · 5 个样例 · c = 0.7</span>
+      <div class="sorting-seeds" aria-label="五个候选排序样例"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span></div>
+      <span class="whiteboard-hint">从候选配对开始：高置信胜者晋级，低置信双方保留</span>
+      <span class="whiteboard-corner whiteboard-corner-bottom">目标：手推得到可追溯的 Top-1</span>
+    </div>
+  </div>
+</Slide>

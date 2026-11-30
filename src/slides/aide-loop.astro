@@ -1,0 +1,47 @@
+---
+import Slide from '@/components/Slide.astro';
+import ZoomSurface from '@/components/ZoomSurface.astro';
+const { initial } = Astro.props;
+---
+
+<Slide title="AIDE：原生实验闭环" section="04 / SEARCH LOOP" class="original-flow-slide" initial={initial}>
+  <div class="slide-body flow-slide-body">
+    <div class="title-row" data-audit-bound>
+      <div><p class="eyebrow evidence-text">FLOW 06 · NATIVE AIDE</p><h2>先把原生 AIDE 的闭环讲清楚</h2></div>
+      <p class="title-note">Draft、Debug、Improve<br>都直接走真实执行，再写回 Journal。</p>
+    </div>
+    <ZoomSurface class="aide-surface" audit cameras={[
+        { x: 0, y: 0, scale: 1, label: "AIDE 全图" },
+        { x: 0, y: 20, scale: 1.22, label: "第一次放大 · 之后手动拖动" },
+    ]}>
+      <div class="diagram-world aide-world" data-aide-graph="native">
+        <svg class="aide-arrows" viewBox="0 0 1440 570" aria-hidden="true">
+          <defs><marker id="aide-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="currentColor"/></marker></defs>
+          <path class="aide-native-line" d="M360 280 H410" marker-end="url(#aide-arrow)"/>
+          <path class="aide-native-line" d="M580 280 C600 280 600 118 620 118" marker-end="url(#aide-arrow)"/>
+          <path class="aide-native-line" d="M780 180 C860 210 1040 205 1170 265" marker-end="url(#aide-arrow)"/>
+          <path class="aide-native-line" d="M954 180 C1030 190 1100 225 1170 265" marker-end="url(#aide-arrow)"/>
+          <path class="aide-native-line" d="M1128 180 C1148 200 1160 230 1170 265" marker-end="url(#aide-arrow)"/>
+          <path class="aide-native-line" d="M1280 340 V455 H210 V365" marker-end="url(#aide-arrow)"/>
+        </svg>
+        <div class="journal-core">
+          <span>AIDE JOURNAL</span><strong>经验 · 结果 · 当前最优解</strong><i>先记录事实，再决定下一步</i>
+        </div>
+        <div class="aide-decision diagram-node node-observer">
+          <small>NEXT STEP</small><strong>还有实验步数？</strong><span>Journal 驱动判断</span>
+        </div>
+        <div class="action-triad">
+          <article class="action draft"><small>01 / PROPOSE</small><b>Draft</b><span>提出初始方案</span><em>→ 真实执行</em></article>
+          <article class="action debug"><small>02 / REPAIR</small><b>Debug</b><span>修复失败与实现问题</span><em>→ 真实执行</em></article>
+          <article class="action improve"><small>03 / SEARCH</small><b>Improve</b><span>改进已有可运行方案</span><em>→ 真实执行</em></article>
+        </div>
+        <div class="execute-node">
+          <span class="gpu-icon">GPU</span><strong>真实执行<br>训练 / 验证</strong><small>每次都生成可核验反馈</small>
+        </div>
+        <div class="feedback-route"><span>读取指标、错误与真实反馈</span><b>写回 Journal</b></div>
+        <div class="aide-loop-label mono">NATIVE AIDE · NO PREDICTOR IN THIS LOOP</div>
+      </div>
+      <div class="camera-badge mono"></div>
+    </ZoomSurface>
+  </div>
+</Slide>

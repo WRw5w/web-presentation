@@ -1,45 +1,55 @@
-# Auto Research Web Presentation · White Edition
+# Auto Research × ForeAgent 网页演示
 
-这是组会汇报的独立白色版网页演示，共 31 张 PPT 式页面。第 1 页是西南石油大学正式扉页，使用官网官方校标，标注汇报人张程晰、指导教师王志文、邮箱 `3183879036@qq.com`，并补充英文题目；第 2–15 页从公开榜单结果进入长期运行、Agent 生命周期、原生 AIDE、ForeAgent 增量分支和三张候选锦标赛页。
-
-第 16–28 页不再重复 ForeAgent 算法，而是按“预测信号是否存在 → 能力边界在哪里 → 是否产生系统收益 → 如何受限接回项目”审计论文证据。第 16、18、26 页分别使用本地矢量图 `07-paper-audit-map.svg`、`08-preference-evidence-chain.svg`、`09-paper-to-system-contract.svg`；完整叙事与数字口径见 [`../materials/notes/后半段论文叙事重构.md`](../materials/notes/后半段论文叙事重构.md)。第 29–30 页是暑期科研与算法竞赛规划，第 31 页是校级视觉致谢页。V1 固定保留在 `../web_presentation/`，两套版本互不覆盖。
-
-## 打开方式
-
-直接用 Chrome 打开本目录的 `index.html`。页面是固定 1600×900 的 16:9 舞台，会自动适配当前窗口。
-
-## 演示控制
-
-- `Space` / `→`：只推进保留的少量镜头，结束后翻到下一页；Loop、Agent 架构、生命周期、AIDE 与 ForeAgent 只保留第一次放大，Scheduler 不设自动放大；第 13–15、16–28、29–30 页均作为完整 PPT 页面直接翻页。
-- `Shift+Space` / `←`：回退镜头或上一页。
-- `Esc`：把当前流程图恢复到第一镜头；总览开启时用于关闭总览。
-- `R`：回到当前预设镜头。
-- `O`：打开或关闭页面总览。
-- `F`：浏览器全屏。
-- `Home` / `End`：跳到第一页 / 最后一页。
-- 在可缩放流程图区域内可滚轮缩放、拖动平移、双击节点聚焦。图片原生拖拽已禁用，因此从 SVG、截图或空白区域起拖都使用同一自由镜头；ForeAgent 页在进入时播放 Improve → 黄色 Predict-then-Verify → 真实执行的增量动画，减动画/导出模式直接显示最终态。
-
-页面与镜头可由 URL 固定，例如：
-
-```text
-index.html?slide=5&camera=2&reducedMotion=1
-```
-
-## 视觉回归截图
+维护版用 Astro 静态构建，保留 1600 × 900 舞台和现有 37 个播放页的顺序，另将 16 个隐藏页保存在源码中。需要支持 Astro 7 的 Node.js 和本机 Chrome。当前项目使用 Node.js 24。
 
 ```powershell
-.\render-review.ps1
-.\render-review.ps1 -IncludeCameras
-.\render-review.ps1 -Width 1440 -Height 900
+npm ci
+npm run dev
 ```
 
-逐页验收记录见 `VISUAL_QA.md`。
+打开终端打印的地址下的 `/web-presentation/web_presentation_white_figures/`。第 6 页的第二个镜头可用 `?slide=6&camera=2` 直达。
 
-## 技术边界
+## 修改或增加一页
 
-- 页面不依赖 Google Fonts、Mermaid、CDN 或登录态，断网也可运行。
-- 首页与致谢页使用本地 `assets/swpu-official-logo.png`，来源为西南石油大学官网首页的官方横向校标，不再使用自绘校徽。
-- 白色主题由 `white-theme.css` 独立覆盖；`style.css` 和 `script.js` 保留与深色版相同的布局与交互基线。
-- 论文段三张新增 SVG 均为本地静态资产；页面不依赖在线字体、在线图表或远程论文截图。
-- `materials/` 只作为输入素材区；生成截图放在项目 `tmp/screenshots/` 下。
-- 成绩页使用 `materials/images/05_official_leaderboard_20260712.png` 作为官方截图证据，固定口径为 2026-07-12 官方榜单截图，不表达实时排名。
+- 在 `src/slides/` 找对应的 `.astro` 文件。每页的 `title` 用于标签标题和总览，`section` 用于页眉。
+- 增页时复制相近的页面，然后把新文件名加入 `src/slides/order.js`。表中的位置就是分享链接的 `slide` 数字。增页和重排时，要留意已有的数字链接。
+- 原演示隐藏的页面放在 `src/slides/archive/`，预览和发布会按页序跳过它们。如需恢复，从归档移到 `src/slides/`，再更新页序。
+- 在普通页用 `Slide`。有拖拽或缩放的图用 `ZoomSurface`，把需要一起移动的内容放在 `.diagram-world` 内，镜头的 `x`、`y`、`scale` 和 `label` 写在该页。第 6 页 `loop.astro` 和第 7 页 `scheduler.astro` 分别示范随图移动和固定在视窗上的证据截图。
+- 页内图片用 `media()` 引用本目录的 `assets/` 或仓库的 `materials/images/`。Astro 会处理发布子路径。Mermaid 源文件在 `assets/flows/src/`，网页读的是导出的 SVG。改图后将相应的 SVG 一并更新。
+- 共享舞台和演示工具栏在 `src/components/Deck.astro`，基础样式和白色主题仍放在本目录。`src/runtime/` 分开处理页序与键盘事件、缩放与镜头、Canvas 批注和布局检查。
+
+```html
+<ZoomSurface class="example-flow" audit cameras={[
+  { x: 0, y: 0, scale: 1, label: '全图' },
+  { x: -120, y: 80, scale: 1.4, label: '局部' },
+]}>
+  <div class="diagram-world">…</div>
+  <div class="camera-badge mono"></div>
+</ZoomSurface>
+```
+
+## 构建和检查
+
+```powershell
+npm run build
+npm run preview
+npm test
+```
+
+`npm test` 在临时本地端口启动预览，用 Chrome 测试图片加载、深链接、翻页、缩放、平移、总览、白板和窄屏。使用自定义 Chromium 路径时可设置 `PLAYWRIGHT_CHROMIUM_EXECUTABLE`。
+
+逐页导出截图可以运行 `.\web_presentation_white_figures\render-review.ps1 -IncludeCameras`，也可以通过 `-Width` 和 `-Height` 检查其他窗口尺寸。镜头数量从页面配置读取。
+
+构建产物在 `dist/`。仓库的 GitHub Pages 使用 `main` 分支根目录发布。修改 `src/slides/` 后，运行 `npm run pages:prepare` 生成本目录的 `index.html`、`_astro/` 和仓库根目录的 `.nojekyll`。把生成文件和源码一起提交到 `main` 即可保持原地址。`astro.config.mjs` 的 `base` 对应 `/web-presentation`，换仓库名时需要对应调整。原静态版本仍可用本目录的 `legacy.html` 离线打开。
+
+## 演示快捷键
+
+| 操作 | 按键 |
+| --- | --- |
+| 推进镜头或翻页 | `Space`、`→`、`PageDown` |
+| 退回镜头或翻页 | `Shift+Space`、`←`、`PageUp` |
+| 还原第一或当前镜头 | `Esc`、`R` |
+| 总览、全屏、批注 | `O`、`F`、`D` |
+| 跳到第一或最后一页 | `Home`、`End` |
+
+批注模式下，`Ctrl+Z` 或 `Cmd+Z` 撤销当前页最后一笔。每页独立保存笔迹，刷新清空。

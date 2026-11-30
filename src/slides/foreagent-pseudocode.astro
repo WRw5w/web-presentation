@@ -1,0 +1,28 @@
+---
+import Slide from '@/components/Slide.astro';
+const { initial } = Astro.props;
+---
+
+<Slide title="ForeAgent：候选生成与模型选择伪代码" section="04 / SEARCH LOOP" class="loop-code-slide improved-loop-code-slide" initial={initial}>
+  <div class="slide-body loop-code-layout" data-audit-bound>
+    <div class="title-row">
+      <div><p class="eyebrow uncertain-text">IMPROVED PSEUDOCODE · FOREAGENT</p><h2>Improve 不再只生成一个方案</h2></div>
+      <p class="title-note">一次展开 10 个候选，<br>再让模型选择最值得执行的一个。</p>
+    </div>
+    <div class="loop-code-stage improved-code-stage">
+      <div class="code-window-head"><span></span><span></span><span></span><b>foreagent_search_loop.py</b></div>
+      <pre><code><span class="code-name">draft</span> = <span class="code-number">5</span>
+<span class="code-name">gen</span> = <span class="code-call">build_gen</span>()
+<span class="code-name">start</span>=<span class="code-null">NULL</span>
+
+<span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-call">range</span>(draft):
+    start=<span class="code-call">max</span>(start,<span class="code-call">step</span>(gen))
+
+<span class="code-keyword">while</span>(<span class="code-number">1</span>):
+<mark class="code-improvement"><b>NEW</b><span>先生成 <strong>10</strong> 个方案 <i>step(start)</i>，然后让模型自己选一个最好的</span></mark>
+    <span class="code-keyword">if</span> temp&gt;start:
+        start=temp</code></pre>
+      <div class="code-reading improved-reading"><span>Generate × 10</span><i>→</i><span class="model-choice">模型预选 Top-1</span><i>→</i><span>真实执行验证</span></div>
+    </div>
+  </div>
+</Slide>

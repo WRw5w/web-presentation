@@ -1,0 +1,44 @@
+---
+import '../../web_presentation_white_figures/style.css';
+import '../../web_presentation_white_figures/white-theme.css';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>Auto Research × ForeAgent｜组会汇报（白色版）</title>
+</head>
+<body>
+  <div class="deck-shell" id="deck-shell">
+    <main class="deck" id="deck" aria-live="polite">
+      <slot />
+    </main>
+    <div class="deck-ui" id="deck-ui" aria-label="演示控制">
+      <button type="button" data-action="prev" aria-label="上一页">←</button>
+      <button type="button" data-action="next" aria-label="下一页">→</button>
+      <button type="button" data-action="overview" aria-label="总览">O</button>
+      <button type="button" data-action="fullscreen" aria-label="全屏">F</button>
+      <span class="deck-ui-divider" aria-hidden="true"></span>
+      <button type="button" class="review-toggle" data-action="review" aria-label="开启批改者模式" aria-pressed="false">批改</button>
+    </div>
+    <div class="review-tools" id="review-tools" aria-label="批改者工具" hidden>
+      <button type="button" data-review-action="pen" class="active" aria-label="画笔">画笔</button>
+      <label aria-label="画笔颜色"><input id="review-color" type="color" value="#ef4444"></label>
+      <label class="review-width" aria-label="画笔粗细"><input id="review-width" type="range" min="2" max="18" value="6"></label>
+      <button type="button" data-review-action="eraser" aria-label="橡皮擦">橡皮</button>
+      <button type="button" data-review-action="undo" aria-label="撤销">撤销</button>
+      <button type="button" data-review-action="clear" aria-label="清空当前页">清空</button>
+      <span>临时保留 · 刷新清空</span>
+    </div>
+    <div class="overview" id="overview" hidden><div class="overview-panel"><div class="overview-head"><span>SLIDE OVERVIEW</span><button type="button" data-action="overview-close">×</button></div><div class="overview-grid" id="overview-grid"></div></div></div>
+    <div class="help-toast" id="help-toast"><span>SPACE / → 推进镜头或翻页</span><span>滚轮缩放 · 拖动平移 · Esc 复位</span></div>
+    <output id="qa-report" hidden></output>
+  </div>
+  <script>
+    import '../runtime/deck.js';
+  </script>
+</body>
+</html>

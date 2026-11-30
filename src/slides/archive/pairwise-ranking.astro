@@ -1,0 +1,23 @@
+---
+import Slide from '@/components/Slide.astro';
+const { initial } = Astro.props;
+---
+
+<Slide title="第二步：Pairwise World Model 形成排序" section="04 / SEARCH LOOP" initial={initial}>
+  <div class="slide-body tournament-pairwise-layout" data-audit-bound>
+    <div class="title-row" data-audit-bound>
+      <div><p class="eyebrow reasoning-text">FLOW 07B · PAIRWISE WORLD MODEL</p><h2>第二步：比较置信度，记录每一轮淘汰</h2></div>
+      <div class="parameter-strip mono"><span>confidence = <b>0.7</b></span><span>保留低置信度双方</span></div>
+    </div>
+    <div class="pairwise-board">
+      <div class="pairwise-evidence"><span class="mono">WORLD MODEL INPUT</span><strong>方案 × 当前任务证据</strong><p>不直接声称谁是真正赢家，只预测局部偏好。</p></div>
+      <div class="match-stack">
+        <div class="match match-high"><span>A</span><b>0.82</b><span class="loser">B</span><small>高置信度 · A 晋级 · 淘汰轮次 R1</small></div>
+        <div class="match match-low"><span>C</span><b>0.61</b><span>D</span><small>低于 0.7 · C / D 双方保留 · 进入下一轮</small></div>
+        <div class="match match-high"><span>E</span><b>0.76</b><span class="loser">F</span><small>高置信度 · E 晋级 · 淘汰轮次 R2</small></div>
+      </div>
+      <div class="ranking-board"><span class="mono">RANKING JOURNAL</span><ol><li><b>01</b><strong>A</strong><small>R1 胜出</small></li><li><b>02</b><strong>E</strong><small>R2 胜出</small></li><li><b>03</b><strong>C / D</strong><small>保留待比</small></li></ol><p>每场比较都留下排序证据，而不是只保留一个黑箱分数。</p></div>
+    </div>
+    <div class="pairwise-foot"><span>高置信度：胜者晋级</span><i></i><span>低置信度：双方保留</span><i></i><b>最终得到可追溯排序</b></div>
+  </div>
+</Slide>

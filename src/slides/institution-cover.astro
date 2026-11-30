@@ -1,0 +1,35 @@
+---
+import Slide from '@/components/Slide.astro';
+import { media } from '@/lib/media.js';
+const { initial } = Astro.props;
+---
+
+<Slide title="西南石油大学组会汇报" section="00 / TITLE" class="institution-cover" clean initial={initial}>
+  <div class="institution-accent" aria-hidden="true"></div>
+  <header class="institution-header">
+    <div class="swpu-wordmark" aria-label="西南石油大学">
+      <img class="swpu-official-logo" src={media("assets/swpu-official-logo.png")} alt="西南石油大学官方校标">
+    </div>
+    <div class="institution-type mono"><span>GROUP MEETING</span><b>2026</b></div>
+  </header>
+  <div class="institution-title-block" data-audit-bound>
+    <p class="institution-kicker mono">AUTO RESEARCH × FOREAGENT</p>
+    <h1><span>从自动刷榜</span><em>到</em><span>执行前预测</span></h1>
+    <p class="institution-title-en">From Automated Leaderboard Optimization to Pre-Execution Prediction</p>
+    <p class="institution-subtitle">一个证据驱动的机器学习实验系统，如何从 Agent Loop 走向 ForeAgent</p>
+  </div>
+  <div class="institution-divider" aria-hidden="true"></div>
+  <div class="institution-details" data-audit-bound>
+    <div><span>汇报人</span><strong>张程晰</strong></div>
+    <div><span>指导教师</span><strong>王志文</strong></div>
+    <div class="institution-email"><span>邮箱 / EMAIL</span><strong>3183879036@qq.com</strong></div>
+    <div><span>单位</span><strong>西南石油大学</strong></div>
+    <div><span>日期</span><strong>2026 年 7 月</strong></div>
+  </div>
+  <svg class="institution-skyline" viewBox="0 0 1600 260" aria-hidden="true">
+    <path d="M0 224H1600M90 224V176H220V224M128 176V136H182V176M390 224V162H478V224M412 162V124H455V162M612 224V190H770V224M654 190V150H724V190M936 224V168H1060V224M976 168V116H1020V168M1200 224V184H1324V224M1232 184V142H1290V184"/>
+    <path d="M1324 224L1410 62L1496 224M1360 224L1410 130L1460 224M1410 62V224M1382 116H1438M1358 162H1462"/>
+    <path d="M1410 62C1444 40 1474 42 1504 58" class="skyline-signal"/>
+  </svg>
+  <div class="institution-page mono">SWPU · 01</div>
+</Slide>

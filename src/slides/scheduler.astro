@@ -1,0 +1,28 @@
+---
+import Slide from '@/components/Slide.astro';
+import ZoomSurface from '@/components/ZoomSurface.astro';
+import { media } from '@/lib/media.js';
+const { initial } = Astro.props;
+---
+
+<Slide title="调度器问题：ACTIVE 不等于已投递" section="02 / FLOWCHART" class="original-flow-slide" initial={initial}>
+  <div class="slide-body flow-slide-body">
+    <div class="title-row" data-audit-bound>
+      <div><p class="eyebrow failure-text">FLOW 03 · Scheduler</p><h2>调度器是一条单独的可靠性边界</h2></div>
+      <p class="title-note">这不是 Loop 的小 bug，<br>而是“记录层”和“执行层”的断裂。</p>
+    </div>
+    <ZoomSurface class="svg-zoom-surface scheduler-flow-surface" minScale={0.2} maxScale={3.6} audit cameras={[
+        { x: -370, y: 0, scale: 0.3, label: "完整全图 · 手动缩放拖动" },
+    ]}>
+      <div class="diagram-world svg-world scheduler-svg-world">
+        <img src={media("assets/flows/03-scheduler.svg")} alt="原始调度器流程图">
+      </div>
+      <figure class="floating-evidence floating-evidence-scheduler">
+        <span class="evidence-pin mono">EVIDENCE 02</span>
+        <div class="floating-evidence-copy"><strong>ACTIVE ≠ 已投递</strong><span>原生 automation 也可能没有真正唤醒任务。</span></div>
+        <div class="floating-evidence-image"><img src={media("../materials/images/04_automation_scheduler_failure.png")} alt="automation 调度失败截图"></div>
+      </figure>
+      <div class="camera-badge mono"></div>
+    </ZoomSurface>
+  </div>
+</Slide>

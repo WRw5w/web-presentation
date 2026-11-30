@@ -1,0 +1,22 @@
+---
+import Slide from '@/components/Slide.astro';
+import ZoomSurface from '@/components/ZoomSurface.astro';
+import { media } from '@/lib/media.js';
+const { initial } = Astro.props;
+---
+
+<Slide title="完整数据来源与构造流程：流程重绘" section="05 / PAPER EVIDENCE" class="original-flow-slide" initial={initial}>
+  <div class="slide-body flow-slide-body">
+    <div class="title-row" data-audit-bound>
+      <div><p class="eyebrow evidence-text">FLOW 10 · DATA PROVENANCE</p><h2>从真实轨迹，到 <span class="accent-evidence">18,438 个偏好方案对</span></h2></div>
+      <p class="title-note">滚轮自由缩放 · 拖动平移；<br>Esc 恢复完整全图。</p>
+    </div>
+    <ZoomSurface class="svg-zoom-surface provenance-flow-surface" minScale={0.5} maxScale={3.4} audit cameras={[
+        { x: 0, y: 0, scale: 0.92, label: "完整数据来源与构造流程" },
+    ]}>
+      <div class="diagram-world svg-world provenance-svg-world"><img src={media("assets/flows/10-data-provenance.svg")} alt="从 MLE-bench 真实轨迹到偏好数据与 ForeAgent 应用的完整流程图"></div>
+      <div class="camera-badge mono"></div>
+    </ZoomSurface>
+    <div class="provenance-flow-foot"><span>真实执行定义好坏</span><i>→</i><span>专家筛选保证标签质量</span><i>→</i><strong>预测只负责分配执行预算</strong></div>
+  </div>
+</Slide>

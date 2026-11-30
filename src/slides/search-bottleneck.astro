@@ -1,0 +1,19 @@
+---
+import Slide from '@/components/Slide.astro';
+const { initial } = Astro.props;
+---
+
+<Slide title="策略搜索的真正矛盾" section="04 / SEARCH LOOP" class="search-question-slide" initial={initial}>
+  <div class="slide-body search-question-layout" data-audit-bound>
+    <p class="eyebrow uncertain-text">THE CONTRADICTION</p>
+    <h2>搜索结果可以很快产生，<br>但真实改进很慢。</h2>
+    <div class="search-equation">
+      <article><span>LLM</span><strong>很多候选</strong><p>秒级生成多个 Improve 方案</p></article>
+      <i>+</i>
+      <article><span>GPU</span><strong>少量执行</strong><p>每次真实验证可能是分钟到小时</p></article>
+      <i>=</i>
+      <article class="problem"><span>问题</span><strong>跑哪一个？</strong><p>搜索本身不是最慢的，慢的是把搜索结果变成证据。</p></article>
+    </div>
+    <div class="paper-bridge"><span>因此论文的问题不是“怎么生成更多想法”</span><b>而是：能不能在执行前预测哪个想法更值得跑？</b></div>
+  </div>
+</Slide>

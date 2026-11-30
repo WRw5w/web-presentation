@@ -1,0 +1,19 @@
+---
+import Slide from '@/components/Slide.astro';
+import ZoomSurface from '@/components/ZoomSurface.astro';
+import { media } from '@/lib/media.js';
+const { initial } = Astro.props;
+---
+
+<Slide title="完整数据来源与构造流程" section="05 / PAPER EVIDENCE" class="full-data-source-slide" initial={initial}>
+  <div class="slide-body full-data-source-layout" data-audit-bound>
+    <div class="title-row"><div><p class="eyebrow evidence-text">FULL DATA PROVENANCE</p><h2>完整数据来源与<span class="accent-evidence">构造流程</span></h2></div><p class="title-note">26 tasks · 1,329 solutions<br>895 instances · 18,438 pairs</p></div>
+    <ZoomSurface class="full-data-source-figure" as="figure" minScale={1} maxScale={4} cameras={[
+        { x: 0, y: 0, scale: 1, label: "完整全图 · 滚轮自由放大" },
+    ]}>
+      <div class="diagram-world full-data-source-world"><img src={media("assets/paper-figures/main-v3-full.png")} alt="ForeAgent 完整数据来源、筛选组合、数据增强、任务定义与应用流程"></div>
+      <div class="camera-badge mono"></div>
+    </ZoomSurface>
+    <div class="full-data-source-chain"><span>MLE-bench 任务</span><i>→</i><span>Agent 真实轨迹</span><i>→</i><span>筛选与方案对</span><i>→</i><span>可信数据报告</span><i>→</i><strong>ForeAgent</strong></div>
+  </div>
+</Slide>

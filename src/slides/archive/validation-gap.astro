@@ -1,0 +1,20 @@
+---
+import Slide from '@/components/Slide.astro';
+const { initial } = Astro.props;
+---
+
+<Slide title="真实执行更强，但 validation 仍不等于测试集真理" section="05 / PAPER EVIDENCE" initial={initial}>
+  <div class="slide-body validation-layout" data-audit-bound>
+    <div><p class="eyebrow">CLAIM 02 / TWO NOISY SIGNALS</p><h2>真实执行更强，<br>但 validation 仍不等于<span class="accent-evidence">测试集真理</span></h2><p class="lead-copy">系统面对的不是“预测或执行”二选一，而是两个成本不同、强度不同的有噪声信号。</p></div>
+    <div class="signal-ladder">
+      <div class="signal-step"><span class="mono">CHANCE</span><b>50.0%</b><small>零成本基线</small></div>
+      <i></i>
+      <div class="signal-step reasoning-step"><span class="mono">LLM</span><b>61.5%</b><small>秒级 · 成对预判</small></div>
+      <i></i>
+      <div class="signal-step evidence-step"><span class="mono">VALIDATION</span><b>72.2%</b><small>小时级 · 预测 test winner</small></div>
+      <i class="gap"></i>
+      <div class="test-truth"><span>TEST</span><b>最终边界</b></div>
+    </div>
+    <div class="validation-conclusion"><strong>便宜信号负责筛选，真实执行负责锚定</strong><span>72.2% 也只是 validation 预测 test 相对优劣的成对准确率。</span></div>
+  </div>
+</Slide>

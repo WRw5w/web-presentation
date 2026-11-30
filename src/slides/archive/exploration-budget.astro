@@ -1,0 +1,16 @@
+---
+import Slide from '@/components/Slide.astro';
+const { initial } = Astro.props;
+---
+
+<Slide title="价值链不是省一次训练，而是把预算换成更宽探索" section="05 / PAPER EVIDENCE" class="slide-results" initial={initial}>
+  <div class="slide-body results-layout" data-audit-bound>
+    <div class="title-row"><div><p class="eyebrow evidence-text">CLAIM 03 / AGENT-LEVEL VALUE</p><h2>价值链不是省一次训练，<br>而是把预算换成<span class="accent-reasoning">更宽探索</span></h2></div><p class="title-note">5 tasks · 3 runs/task · 12h</p></div>
+    <div class="result-triptych">
+      <article><span class="result-index mono">01 / BREADTH</span><strong>3.2×</strong><h3>平均探索节点数</h3><p>相同时间预算，看过更多方案</p><div class="mini-visual nodes"><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+      <article><span class="result-index mono">02 / TIME</span><strong>6×</strong><h3>更早达到峰值</h3><p>平均收敛时间加速</p><div class="mini-visual speed"><i></i><i></i></div></article>
+      <article><span class="result-index mono">03 / OUTCOME</span><strong>+4.4<span>pp</span></strong><h3>Beat Ratio</h3><p>绝对提升 4.4 个百分点 · 相对约 +6.3%</p><div class="mini-visual beat"><i></i><b></b></div></article>
+    </div>
+    <div class="causal-chain"><span>减少低价值执行</span><i>→</i><span>相同时间探索更多节点</span><i>→</i><span>更早达到峰值</span><i>→</i><span class="evidence-text">Beat Ratio 提升</span></div>
+  </div>
+</Slide>

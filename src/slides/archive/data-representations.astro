@@ -1,0 +1,18 @@
+---
+import Slide from '@/components/Slide.astro';
+const { initial } = Astro.props;
+---
+
+<Slide title="它判断的是方案与数据是否匹配" section="05 / PAPER EVIDENCE" initial={initial}>
+  <div class="slide-body ablation-layout" data-audit-bound>
+    <div class="title-row"><div><p class="eyebrow reasoning-text">WHAT THE WORLD MODEL ACTUALLY SEES</p><h2>它不是在看哪段代码更高级，<br>而是在判断<span class="accent-evidence">方案与数据是否匹配</span></h2></div><p class="title-note">同一模型，不同输入形态。<br>更多 token ≠ 更可靠判断。</p></div>
+    <div class="ablation-steps">
+      <div class="ablation-step"><span>CODE ONLY</span><b>56.7%</b><i style="--h:42%"></i><small>只看完整代码</small></div>
+      <div class="ablation-step"><span>RAW DATA</span><b>57.1%</b><i style="--h:45%"></i><small>原始数据几乎无增益</small></div>
+      <div class="ablation-step"><span>STATISTICS</span><b>59.0%</b><i style="--h:61%"></i><small>真实数值统计</small></div>
+      <div class="ablation-step best"><span>LANGUAGE REPORT</span><b>61.3%</b><i style="--h:82%"></i><small>任务对齐的语言报告</small></div>
+      <div class="ablation-step mismatch"><span>MISMATCHED</span><b>56.8%</b><i style="--h:43%"></i><small>上下文错配，能力回落</small></div>
+    </div>
+    <div class="semantic-chain"><span class="evidence-text">可信 evaluator 产生事实</span><i>→</i><span>任务语义压缩</span><i>→</i><span class="reasoning-text">LLM 消费事实并推理</span></div>
+  </div>
+</Slide>

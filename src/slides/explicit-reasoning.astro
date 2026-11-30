@@ -1,0 +1,12 @@
+---
+import Slide from '@/components/Slide.astro';
+import { media } from '@/lib/media.js';
+const { initial } = Astro.props;
+---
+
+<Slide title="显式推理带来稳定提升" section="05 / PAPER EVIDENCE" class="paper-figure-slide" initial={initial}>
+  <div class="slide-body paper-figure-layout reverse" data-audit-bound>
+    <figure class="paper-plot"><img src={media("assets/paper-figures/analysis-04.png")} alt="推理模式和温度对准确率的影响"></figure>
+    <div class="figure-copy"><p class="eyebrow evidence-text">04 / INFERENCE DYNAMICS</p><h2>温度影响很小，<br><span>是否显式推理</span>才是关键</h2><p>温度从 0 到 1.5，Thinking 模式始终稳定在约 61%；关闭 CoT 后降到约 55.9%。因此 Pairwise 比较不能退化成第一印象投票。</p><div class="figure-note">设计结论：让模型解释“为什么 A 更适合当前任务”，再输出偏好。</div></div>
+  </div>
+</Slide>

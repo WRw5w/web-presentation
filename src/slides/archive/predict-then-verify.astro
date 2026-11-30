@@ -1,0 +1,17 @@
+---
+import Slide from '@/components/Slide.astro';
+const { initial } = Astro.props;
+---
+
+<Slide title="所以方法只能是 Predict-then-Verify" section="05 / PAPER EVIDENCE" initial={initial}>
+  <div class="slide-body evidence-design-layout" data-audit-bound>
+    <div class="title-row"><div><p class="eyebrow reasoning-text">EVIDENCE → CONTROL STRATEGY</p><h2>所以方法只能是 <span class="accent-reasoning">Predict-then-Verify</span></h2></div><p class="title-note">不是先画架构再找理由，<br>而是让实验边界决定控制策略。</p></div>
+    <div class="design-proof-table">
+      <div class="design-proof-head"><span>论文证据</span><span></span><span>强制约束</span><span></span><span>系统设计</span></div>
+      <div class="design-proof-row"><div><b>61.5% vs 50.0%</b><span>信号存在，但远非裁判</span></div><i>→</i><strong>只能缩窄候选</strong><i>→</i><div class="design-output"><b>预测无最终否决权</b><span>Top-k 必须真实执行</span></div></div>
+      <div class="design-proof-row"><div><b>N=5 · A@1 = 31.1%</b><span>全局排序快速退化</span></div><i>→</i><strong>只做局部比较</strong><i>→</i><div class="design-output"><b>Pairwise · c = 0.7</b><span>低置信度双方保留</span></div></div>
+      <div class="design-proof-row"><div><b>Execute · up to 9h</b><span>昂贵，但提供真实事实</span></div><i>→</i><strong>预测扩大宽度</strong><i>→</i><div class="design-output"><b>m = 10 · k = 1</b><span>真实结果写回 Journal</span></div></div>
+    </div>
+    <div class="design-contract"><span class="reasoning-text">PREDICT 扩大搜索宽度</span><i>→</i><span class="evidence-text">VERIFY 产生真实锚点</span><i>→</i><span>JOURNAL 保存下一轮证据</span></div>
+  </div>
+</Slide>

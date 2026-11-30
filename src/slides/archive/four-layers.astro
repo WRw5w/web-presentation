@@ -1,0 +1,22 @@
+---
+import Slide from '@/components/Slide.astro';
+const { initial } = Astro.props;
+---
+
+<Slide title="ForeAgent 只补最后一块；系统贡献来自四层闭环" section="06 / OUR SYSTEM" initial={initial}>
+  <div class="slide-body">
+    <div class="title-row" data-audit-bound>
+      <div><p class="eyebrow reasoning-text">OUR CONTRIBUTION / COMPLETE LOOP</p><h2>ForeAgent 只补最后一块；<br>系统贡献来自<span class="accent-evidence">四层闭环</span></h2></div>
+      <p class="title-note">论文补上 VALUE；<br>工程结构决定系统是否可信。</p>
+    </div>
+    <div class="zoom-surface innovation-surface innovation-static" data-audit-bound>
+      <div class="diagram-world innovation-world">
+        <article class="innovation-card i1"><span class="mono">01 / SAFETY</span><h3>推理决策 × 真实副作用解耦</h3><div class="intent-chain"><b>意图</b><i>→</i><b>契约</b><i>→</i><b>控制面</b><i>→</i><b class="evidence-text">receipt</b></div><p>模型负责判断；状态机和 provenance 守住执行边界。</p></article>
+        <article class="innovation-card i2"><span class="mono">02 / RECOVERY</span><h3>Goal / Attempt / Observer</h3><div class="state-rings"><i>G</i><i>A</i><i>O</i><b>分层恢复</b></div><p>观察器丢失不等于尝试失败，尝试失败不等于目标结束。</p></article>
+        <article class="innovation-card i3"><span class="mono">03 / COLLABORATION</span><h3>流程分治 × 任务分治</h3><div class="division-matrix"><span>探索</span><span>训练</span><span>提交</span><span>数据</span><span>模型</span><span>验证</span></div><p>通过看板、Journal 和结构化产物同步，不复制无限对话。</p></article>
+        <article class="innovation-card i4"><span class="mono">04 / SEARCH</span><h3>动态的证据约束搜索</h3><div class="search-ladder"><span>Draft</span><i>→</i><span>Debug</span><i>→</i><span>Improve</span><i>→</i><span>停滞</span><i>→</i><span class="reasoning-text">ForeAgent</span><i>→</i><span class="evidence-text">Top-k</span></div><p>有提分就利用；可信停滞后才扩大探索。</p></article>
+        <div class="innovation-center"><span>证据</span><b>驱动复杂度</b></div>
+      </div>
+    </div>
+  </div>
+</Slide>

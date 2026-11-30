@@ -1,0 +1,15 @@
+---
+import Slide from '@/components/Slide.astro';
+import { media } from '@/lib/media.js';
+const { initial } = Astro.props;
+---
+
+<Slide title="这个思路受到近期 ACL 2026 主会论文的启发" section="04 / SEARCH LOOP" class="acl-source-slide" initial={initial}>
+  <div class="slide-body acl-source-layout" data-audit-bound>
+    <div class="title-row">
+      <div><p class="eyebrow reasoning-text">IDEA SOURCE / ACL 2026</p><h2>这个思路受到近期 <span class="accent-reasoning">ACL 2026 主会论文</span>的启发</h2></div>
+      <p class="title-note">Can We Predict Before Executing<br>Machine Learning Agents?</p>
+    </div>
+    <figure class="acl-source-shot"><img src={media("assets/evidence/foreagent-acl-publication.png")} alt="ForeAgent 论文被 ACL 2026 主会长文收录的查询截图"></figure>
+  </div>
+</Slide>

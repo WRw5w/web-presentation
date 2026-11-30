@@ -1,0 +1,25 @@
+---
+import Slide from '@/components/Slide.astro';
+const { initial } = Astro.props;
+---
+
+<Slide title="结果有价值，但证据覆盖仍然有限" section="05 / PAPER EVIDENCE" initial={initial}>
+  <div class="slide-body external-validity-layout" data-audit-bound>
+    <div class="title-row"><div><p class="eyebrow failure-text">EXTERNAL VALIDITY</p><h2>结果有价值，<br>但<span class="failure-text">证据覆盖仍然有限</span></h2></div><p class="title-note">主动划清外推边界，<br>避免把过滤器讲成通用世界模型。</p></div>
+    <div class="validity-grid">
+      <div class="scope-figure">
+        <span class="mono">AGENT-LEVEL EVALUATION</span>
+        <div class="scope-number"><strong>5</strong><div><b>AI4Science tasks</b><small>3 seen · 2 unseen</small></div></div>
+        <div class="scope-task-dots" aria-label="三个已见任务与两个未见任务"><i></i><i></i><i></i><i class="unseen"></i><i class="unseen"></i></div>
+        <div class="scope-meta"><div><b>3×</b><span>runs / task</span></div><div><b>12h</b><span>time budget</span></div></div>
+      </div>
+      <div class="limit-list">
+        <article><span class="mono">01</span><div><h3>难例仍是长尾</h3><p>总体约六成；复杂代码与细粒度类内差异更难。</p></div></article>
+        <article><span class="mono">02</span><div><h3>报告质量依赖输入</h3><p>CV / NLP 的语言化数据报告仍依赖可用元数据。</p></div></article>
+        <article><span class="mono">03</span><div><h3>外推样本仍少</h3><p>两个未见任务不足以证明广泛泛化。</p></div></article>
+        <article><span class="mono">04</span><div><h3>配置仍是固定值</h3><p><span class="mono">m=10 · c=.7 · k=1</span> 尚未随任务与预算动态适配。</p></div></article>
+      </div>
+    </div>
+    <div class="external-verdict"><strong>值得接入实验的预算过滤器</strong><span>≠</span><b>已经验证完成的通用世界模型</b></div>
+  </div>
+</Slide>

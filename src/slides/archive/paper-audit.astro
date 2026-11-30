@@ -1,0 +1,16 @@
+---
+import Slide from '@/components/Slide.astro';
+import { media } from '@/lib/media.js';
+const { initial } = Astro.props;
+---
+
+<Slide title="算法已经讲完；现在审计它是否值得相信" section="05 / PAPER AUDIT" class="paper-audit-slide" initial={initial}>
+  <div class="slide-body paper-audit-layout" data-audit-bound>
+    <div class="title-row audit-title-row">
+      <div><p class="eyebrow reasoning-text">FOREAGENT / EVIDENCE AUDIT</p><h2>算法已经讲完；现在审计它是否值得相信</h2></div>
+      <p class="title-note">Can We Predict Before Executing ML Agents?<br><span class="mono">2601.05930v2</span></p>
+    </div>
+    <figure class="paper-diagram-frame audit-map-frame"><img src={media("assets/flows/07-paper-audit-map.svg")} alt="ForeAgent 论文证据审计总图：信号、边界与系统收益"></figure>
+    <div class="audit-bridge"><span class="mono">WHAT → WHY THIS WAY</span><strong>先确认信号，再划定边界，最后检查系统收益。</strong></div>
+  </div>
+</Slide>

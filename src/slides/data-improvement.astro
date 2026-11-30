@@ -1,0 +1,30 @@
+---
+import Slide from '@/components/Slide.astro';
+import ZoomSurface from '@/components/ZoomSurface.astro';
+import { media } from '@/lib/media.js';
+const { initial } = Astro.props;
+---
+
+<Slide title="从数据处理入手做改进" section="07 / NEXT IMPROVEMENT" class="data-improvement-slide" initial={initial}>
+  <div class="slide-body data-improvement-layout" data-audit-bound>
+    <div class="title-row"><div><p class="eyebrow evidence-text">DATA-CENTRIC IMPROVEMENT</p><h2>从<span class="accent-evidence">数据处理</span>入手做改进</h2></div><p class="title-note">先补信息，再谈更强模型<br>让输入更接近真实执行世界</p></div>
+    <ZoomSurface class="data-improvement-global" minScale={0.75} maxScale={3.5} cameras={[
+        { x: 0, y: 0, scale: 0.9, label: "全局 0.9×：三张图 + 改进流程" },
+    ]}>
+      <div class="diagram-world data-improvement-world">
+        <div class="data-improvement-evidence">
+          <figure><img src={media("assets/innovation/06-semantic-numeric-gap.png")} alt="论文讨论：语义空间与数值空间之间存在鸿沟"></figure>
+          <figure><img src={media("assets/innovation/07-static-data-scaling.png")} alt="论文讨论：静态训练语料带来世界盲缩放问题"></figure>
+        </div>
+        <div class="data-improvement-paths">
+          <article><span>01 / REPRESENT</span><strong>减少中间分析环节</strong><p><b>现在：</b>数据 → 分析脚本 → 模型<br><b>目标：</b>数据 → 模型</p></article>
+          <i>→</i>
+          <article><span>02 / INTERACT</span><strong>静态报告 → 动态轨迹</strong><p>加入代码执行、验证反馈和失败原因，让模型看到“动作—结果”的因果关系。</p></article>
+          <i>→</i>
+          <article><span>03 / EXPAND</span><strong>建立多模态之间的数据关系</strong><p>让图像、文本、日志与数值统计彼此对齐，形成可联合分析的任务证据。</p></article>
+        </div>
+        <div class="data-improvement-foot"><figure><img src={media("assets/innovation/08-multimodal-future.png")} alt="多模态数据分析仍是未来工作"></figure><strong>直接用多模态方法处理数据。</strong></div>
+      </div><div class="camera-badge mono"></div>
+    </ZoomSurface>
+  </div>
+</Slide>

@@ -1,0 +1,12 @@
+---
+import Slide from '@/components/Slide.astro';
+import { media } from '@/lib/media.js';
+const { initial } = Astro.props;
+---
+
+<Slide title="复杂度差距越大越容易判断" section="05 / PAPER EVIDENCE" class="paper-figure-slide" initial={initial}>
+  <div class="slide-body paper-figure-layout reverse" data-audit-bound>
+    <figure class="paper-plot"><img src={media("assets/paper-figures/analysis-06.png")} alt="方案复杂度差距与偏好准确率的关系"></figure>
+    <div class="figure-copy"><p class="eyebrow failure-text">06 / COMPLEXITY DISCRIMINATION</p><h2>差异明显时容易判断，<br><span>细粒度强强对比仍然困难</span></h2><p>复杂度差距扩大后准确率快速升高；差距小时仍在 55%–60% 附近。World Model 适合粗筛，不适合代替真实 evaluator。</p><div class="figure-note">权限边界：模型只分配预算，真实训练与验证保留最终裁决权。</div></div>
+  </div>
+</Slide>

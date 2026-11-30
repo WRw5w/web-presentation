@@ -1,0 +1,19 @@
+---
+import Slide from '@/components/Slide.astro';
+const { initial } = Astro.props;
+---
+
+<Slide title="第一步：一次生成 m=10 个候选" section="04 / SEARCH LOOP" initial={initial}>
+  <div class="slide-body tournament-generation-layout" data-audit-bound>
+    <div class="title-row" data-audit-bound>
+      <div><p class="eyebrow reasoning-text">FLOW 07A · GENERATE</p><h2>第一步：一次生成 <span class="accent-reasoning">m = 10</span> 个候选</h2></div>
+      <p class="title-note">先把候选空间摊开。<br>这一页只讲“怎么产生十个方案”。</p>
+    </div>
+    <div class="generation-stage">
+      <div class="evidence-input-panel"><span class="mono">INPUT EVIDENCE</span><strong>任务描述 + 可信数据报告</strong><p>当前代码、历史结果与可执行约束，作为十个方案共同的上下文。</p></div>
+      <div class="generation-arrow">→</div>
+      <div class="candidate-cloud large-candidate-cloud"><div class="candidate-cloud-head"><span class="mono">GENERATE</span><b>10 个并行 Improve 方案</b></div><div class="candidate-dots"><i>01</i><i>02</i><i>03</i><i>04</i><i>05</i><i>06</i><i>07</i><i>08</i><i>09</i><i>10</i></div></div>
+    </div>
+    <div class="generation-foot"><span>每个候选都是一个可执行改进意图</span><b>下一页才进入 Pairwise World Model 比较</b></div>
+  </div>
+</Slide>

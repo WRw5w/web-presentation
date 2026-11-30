@@ -1,0 +1,31 @@
+---
+import Slide from '@/components/Slide.astro';
+const { initial } = Astro.props;
+---
+
+<Slide title="算法竞赛与时间安排" section="08 / SUMMER PLAN" class="summer-plan-slide" initial={initial}>
+  <div class="slide-body summer-plan-layout competition-plan-layout" data-audit-bound>
+    <div class="title-row">
+      <div><p class="eyebrow observer-text">SUMMER PLAN · ALGORITHM</p><h2>科研保持主线，算法竞赛按<span class="accent-observer">时间节点与名额</span>动态投入</h2></div>
+      <p class="title-note">7 月 29 日先打邀请赛；<br>8 月再决定是否训练到 11 月。</p>
+    </div>
+    <div class="competition-plan-flow" aria-label="时间与算法竞赛决策流程">
+      <article class="competition-stage daily-stage">
+        <header><span class="mono">NOW → AUGUST</span><strong>暑假日程与近期比赛</strong></header>
+        <div class="daily-rhythm"><div><span>上午</span><b>开展科研</b></div><div class="algorithm-slot"><span>下午</span><b>训练算法</b></div><div><span>晚上</span><b>继续科研</b></div></div>
+        <div class="training-until"><span>训练节奏</span><strong>算法训练先持续到 8 月</strong><p>兼顾新 OI 选手到校、马蹄杯与辽宁邀请赛。</p></div>
+        <div class="liaoning-goal"><span class="date-block">07 / 29</span><div><strong>辽宁邀请赛</strong><p>队伍缺人，跟队参赛</p></div><b>目标：银奖</b></div>
+      </article>
+      <div class="competition-transition"><span>8 月</span><i>→</i><b>沟通区域赛名额</b></div>
+      <article class="competition-stage quota-stage">
+        <header><span class="mono">AUGUST DECISION</span><strong>能够获得几个区域赛名额？</strong></header>
+        <div class="quota-options">
+          <div class="quota-two"><span>两个名额</span><strong>继续系统训练</strong><p>坚持到 11 月</p></div>
+          <div class="quota-one"><span>一个名额</span><strong>暑假集中训练</strong><p>开学后减少算法投入</p></div>
+          <div class="quota-zero"><span>没有 / 谈判破裂</span><strong>科研优先</strong><p>转向科研与 ACM 招新</p></div>
+        </div>
+      </article>
+    </div>
+    <div class="summer-plan-foot competition-foot"><span class="mono">TIME ALLOCATION</span><strong>上午科研 · 下午算法 · 晚上科研；8 月以后按名额重新分配投入。</strong></div>
+  </div>
+</Slide>

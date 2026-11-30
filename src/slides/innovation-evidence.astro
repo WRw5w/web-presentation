@@ -1,0 +1,18 @@
+---
+import Slide from '@/components/Slide.astro';
+import { media } from '@/lib/media.js';
+const { initial } = Astro.props;
+---
+
+<Slide title="可能的创新点：论文暴露出的空间" section="07 / NEXT IMPROVEMENT" class="innovation-evidence-slide" initial={initial}>
+  <div class="slide-body innovation-evidence-layout" data-audit-bound>
+    <div class="title-row"><div><p class="eyebrow uncertain-text">POSSIBLE INNOVATIONS / EVIDENCE</p><h2>从论文局限，找到<span class="accent-reasoning">创新机会</span></h2></div><p class="title-note">作者讨论 × 案例失败 × 框架边界</p></div>
+    <div class="innovation-evidence-grid">
+      <figure class="wide"><div><span>01 / DYNAMIC FEEDBACK</span><strong>静态文本无法模拟真实交互</strong></div><img src={media("assets/innovation/01-scaling-illusion.png")} alt="讨论 5.3：对世界盲模型的缩放幻象"></figure>
+      <figure class="bias"><div><span>02 / BIAS</span><strong>“越复杂越好”的直觉并不可靠</strong></div><img src={media("assets/innovation/02-complexity-bias.png")} alt="模型超越人类复杂度偏差的案例发现"></figure>
+      <figure class="potential"><div><span>03 / LOWER BOUND</span><strong>保守实现只是框架能力下界</strong></div><img src={media("assets/innovation/03-framework-potential.png")} alt="ForeAgent 框架实现仍未达到最优极限及可扩展奖励模型潜力"></figure>
+      <figure class="source"><div><span>RESEARCH TRACE</span><strong>问题来源与研究记录</strong></div><img src={media("assets/innovation/04-research-source.png")} alt="关于如何在论文上提出创新点的深度研究记录"></figure>
+    </div>
+    <div class="innovation-evidence-verdict"><span>静态相似性仍有限</span><i>→</i><span>复杂度直觉并不可靠</span><i>→</i><strong>下一步应进入动态反馈、价值建模与可执行修正</strong></div>
+  </div>
+</Slide>

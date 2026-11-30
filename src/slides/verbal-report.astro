@@ -1,0 +1,12 @@
+---
+import Slide from '@/components/Slide.astro';
+import { media } from '@/lib/media.js';
+const { initial } = Astro.props;
+---
+
+<Slide title="上下文决定模型能否看懂方案" section="05 / PAPER EVIDENCE" class="paper-figure-slide" initial={initial}>
+  <div class="slide-body paper-figure-layout" data-audit-bound>
+    <div class="figure-copy"><p class="eyebrow reasoning-text">01 / DATA REPRESENTATION</p><h2>不是代码越多越好，<br><span>任务对齐的语言报告</span>最有效</h2><p>只看代码约等于没有上下文；数值统计开始提供信号，语言化报告把任务、数据和方案真正对齐。</p><div class="figure-verdict"><b>61.3%</b><span>Verbal Report<br>相对 Code Only +4.6 pp</span></div></div>
+    <figure class="paper-plot"><img src={media("assets/paper-figures/analysis-01.png")} alt="数据表示方式对成对偏好准确率的影响"></figure>
+  </div>
+</Slide>

@@ -1,0 +1,19 @@
+---
+import Slide from '@/components/Slide.astro';
+const { initial } = Astro.props;
+---
+
+<Slide title="61.5% 不是裁判准确率，而是低成本排序信号" section="05 / PAPER EVIDENCE" initial={initial}>
+  <div class="slide-body accuracy-layout" data-audit-bound>
+    <div class="title-row"><div><p class="eyebrow">CLAIM 01 / THE SIGNAL EXISTS</p><h2>61.5% 不是裁判准确率，<br>而是<span class="accent-reasoning">低成本排序信号</span></h2></div><div class="not-score">61.5%<span>PAIRWISE · NOT LEADERBOARD</span></div></div>
+    <div class="bar-chart" role="img" aria-label="随机、复杂度启发式、GPT-5.1 与 DeepSeek-V3.2-Thinking 的偏好准确率比较">
+      <div class="chart-grid"><i style="left:0%"></i><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i><i style="left:100%"></i></div>
+      <div class="bar-row baseline"><span>随机</span><div><b style="width:0%"></b><em>50.0%</em></div></div>
+      <div class="bar-row heuristic"><span>复杂度启发式</span><div><b style="width:5.3%"></b><em>50.8%</em></div></div>
+      <div class="bar-row gpt"><span>GPT-5.1</span><div><b style="width:58.7%"></b><em>58.8%</em></div></div>
+      <div class="bar-row deepseek"><span>DeepSeek-V3.2-Thinking</span><div><b style="width:76.7%"></b><em>61.5%</em></div></div>
+      <div class="chart-scale mono"><span>50% · CHANCE</span><span>65%</span></div>
+    </div>
+    <div class="signal-verdict"><span><b>高于随机 11.5 pp</b> · 信号存在</span><i></i><strong>适合：低成本候选过滤</strong><i></i><span class="failure-text">远不足以替代真实执行</span></div>
+  </div>
+</Slide>

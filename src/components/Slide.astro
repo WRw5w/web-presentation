@@ -1,0 +1,24 @@
+---
+interface Props {
+  title: string;
+  section: string;
+  class?: string;
+  initial?: boolean;
+  clean?: boolean;
+  whiteboard?: boolean;
+  reveal?: boolean;
+}
+
+const { title, section, class: classes, initial, clean, whiteboard, reveal } = Astro.props;
+---
+
+<section
+  class:list={['slide', classes, { active: initial }]}
+  data-title={title}
+  data-section={section}
+  data-clean={clean ? 'true' : undefined}
+  data-whiteboard={whiteboard ? '' : undefined}
+  data-reveal={reveal ? '' : undefined}
+>
+  <slot />
+</section>

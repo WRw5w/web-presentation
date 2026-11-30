@@ -1,0 +1,26 @@
+---
+import Slide from '@/components/Slide.astro';
+import { media } from '@/lib/media.js';
+const { initial } = Astro.props;
+---
+
+<Slide title="复现结果：新模型仍能识别方案优劣" section="08 / REPRODUCTION" class="reproduction-slide" initial={initial}>
+  <div class="slide-body reproduction-layout" data-audit-bound>
+    <div class="title-row"><div><p class="eyebrow evidence-text">REPRODUCTION / TABLE 2</p><h2>复现结果：新模型仍能<span class="accent-evidence">识别方案优劣</span></h2></div><p class="title-note">固定分层 1/10 子集<br>1,844 pairs · one-pass</p></div>
+    <div class="repro-table-wrap">
+      <table class="repro-table">
+        <thead><tr><th>模型</th><th>方案属性</th><th>CV</th><th>NLP</th><th>Data Sci.</th><th>Easy</th><th>Med.</th><th>Hard</th><th>Class.</th><th>Regres.</th><th>Others</th><th>Avg Acc</th></tr></thead>
+        <tbody>
+          <tr><td>DeepSeek-V3.2<br><small>Thinking</small></td><td>Tasks Avg</td><td>59.3</td><td>66.9</td><td>57.4</td><td>60.4</td><td>63.9</td><td>57.0</td><td>58.9</td><td>62.1</td><td>66.8</td><td>61.5</td></tr>
+          <tr><td>GPT-5.1</td><td>Tasks Avg</td><td>55.4</td><td>63.0</td><td>57.4</td><td>55.5</td><td>61.6</td><td>59.7</td><td>57.2</td><td>59.2</td><td>62.2</td><td>58.8</td></tr>
+          <tr class="repro-own"><td>gpt-5.6-sol<br><small>max · one-pass</small></td><td>Traditional</td><td>66.5</td><td>70.9</td><td>63.5</td><td>66.7</td><td>67.4</td><td>67.5</td><td>66.7</td><td>66.9</td><td>68.5</td><td>67.1</td></tr>
+          <tr class="repro-own"><td>gpt-5.6-sol</td><td>Modern</td><td>74.1</td><td>70.6</td><td>70.1</td><td>71.6</td><td>72.2</td><td>71.2</td><td>69.5</td><td>73.3</td><td>74.5</td><td>71.8</td></tr>
+          <tr class="repro-own"><td>gpt-5.6-sol</td><td>Cross-Algo</td><td>65.4</td><td>72.8</td><td>70.4</td><td>66.2</td><td>71.2</td><td>76.5</td><td>66.3</td><td>76.3</td><td>69.9</td><td>70.4</td></tr>
+          <tr class="repro-own"><td>gpt-5.6-sol</td><td>Self-Comp.</td><td>75.3</td><td>69.3</td><td>64.6</td><td>72.4</td><td>69.9</td><td>64.1</td><td>70.4</td><td>68.5</td><td>73.9</td><td>70.4</td></tr>
+          <tr class="repro-total"><td>gpt-5.6-sol</td><td>Tasks Avg</td><td>73.1</td><td>70.7</td><td>67.1</td><td>70.6</td><td>70.4</td><td>70.0</td><td>68.9</td><td>71.1</td><td>72.5</td><td>70.4</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="repro-discussion-evidence"><img src={media("assets/evidence/discussion-6-1-static-prediction-limit.png")} alt="论文讨论 6.1：静态预测的间接上限与 72.2% 结果解释"></figure>
+  </div>
+</Slide>

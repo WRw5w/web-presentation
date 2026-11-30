@@ -1,0 +1,21 @@
+---
+import Slide from '@/components/Slide.astro';
+const { initial } = Astro.props;
+---
+
+<Slide title="第三步：只跑 Top-1 并写回 Journal" section="04 / SEARCH LOOP" initial={initial}>
+  <div class="slide-body tournament-verify-layout" data-audit-bound>
+    <div class="title-row" data-audit-bound>
+      <div><p class="eyebrow evidence-text">FLOW 07C · VERIFY</p><h2>第三步：从排序里选 <span class="accent-evidence">Top-1</span>，只跑一次真实验证</h2></div>
+      <div class="parameter-strip mono"><span>m = <b>10</b></span><span>k = <b>1</b></span><span>裁判 = <b>真实训练 / 验证</b></span></div>
+    </div>
+    <div class="verify-pipeline">
+      <article class="verify-card ranking-output"><span class="mono">RANKING OUTPUT</span><strong>Top-1</strong><p>从预测排序中选择最值得执行的一个方案。</p></article>
+      <i>→</i>
+      <article class="verify-card real-run large"><span class="mono">VERIFY</span><strong>真实训练 / 验证</strong><p>GPU 产生真正的指标、错误和运行轨迹。</p></article>
+      <i>→</i>
+      <article class="verify-card journal-output"><span class="mono">WRITE BACK</span><strong>AIDE Journal</strong><p>真实反馈写回，成为下一轮判断的证据。</p></article>
+    </div>
+    <div class="verify-boundary"><span class="mono">BOUNDARY</span><b>ForeAgent 只减少盲目执行；它不替代真实 evaluator。</b></div>
+  </div>
+</Slide>

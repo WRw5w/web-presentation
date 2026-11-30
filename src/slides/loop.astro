@@ -1,0 +1,26 @@
+---
+import Slide from '@/components/Slide.astro';
+import ZoomSurface from '@/components/ZoomSurface.astro';
+import { media } from '@/lib/media.js';
+const { initial } = Astro.props;
+---
+
+<Slide title="Loop：什么时候继续" section="02 / FLOWCHART" class="original-flow-slide loop-scroll-slide" initial={initial}>
+  <div class="slide-body flow-slide-body">
+    <div class="title-row" data-audit-bound>
+      <div><p class="eyebrow observer-text">FLOW 02 · Loop</p><h2>不要把长任务写死在等待上</h2></div>
+      <p class="title-note">滚轮自由缩放、拖动平移；<br>空格按讲述顺序切换镜头。</p>
+    </div>
+    <ZoomSurface class="svg-zoom-surface tall-flow-surface" minScale={0.12} maxScale={3.6} audit cameras={[
+        { x: -170, y: 0, scale: 0.15, label: "Loop 完整全图" },
+        { x: -170, y: 760, scale: 0.58, label: "第一次放大 · 之后手动拖动" },
+    ]}>
+      <div class="diagram-world svg-world tall-svg-world">
+        <img src={media("assets/flows/02-loop.svg")} alt="原始 Loop 流程图">
+        <img class="loop-evidence-note" src={media("../materials/images/02_heartbeat_repeated_polling_upscaled_x2.png")} alt="完整展示大量重复轮询记录的高清长截图">
+        <img class="loop-evidence-note loop-evidence-note-secondary" src={media("assets/evidence/loop-markdown-screenshot.png")} alt="Loop 相关 Markdown 语法截图">
+      </div>
+      <div class="camera-badge mono"></div>
+    </ZoomSurface>
+  </div>
+</Slide>

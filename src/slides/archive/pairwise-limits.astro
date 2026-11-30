@@ -1,0 +1,15 @@
+---
+import Slide from '@/components/Slide.astro';
+const { initial } = Astro.props;
+---
+
+<Slide title="它适合 Pairwise，不适合一次排完整个榜" section="05 / PAPER EVIDENCE" initial={initial}>
+  <div class="slide-body boundary-layout" data-audit-bound>
+    <div class="title-row"><div><p class="eyebrow uncertain-text">CLAIM 02 / LOCAL, NOT GLOBAL</p><h2>它适合 Pairwise，<span class="uncertain-text">不适合一次排完整个榜</span></h2></div><p class="title-note">六成说明信号存在，<br>边界决定它能拥有多大权力。</p></div>
+    <div class="boundary-panels">
+      <article class="thinking-panel"><span class="panel-index mono">01 / REASONING</span><h3>主动推理优于直接回答</h3><div class="compare-numbers"><div><b>61.3%</b><small>Thinking</small></div><i>vs</i><div><b>55.9%</b><small>Direct</small></div></div><p>不能凭第一印象选择“看起来更高级”的代码。</p></article>
+      <article class="ranking-panel"><span class="panel-index mono">02 / SCALE</span><h3>方案一多，全局排序迅速失真</h3><div class="rank-fall"><span><b>N=2 · A@1</b><em>61.3%</em></span><i></i><span><b>N=5 · A@1</b><em>31.1%</em></span></div><div class="rho">N=5 · Spearman ρ ≈ <b>0.22–0.23</b></div></article>
+      <article class="confidence-panel"><span class="panel-index mono">03 / GUARDRAIL</span><h3>所以只做保守的局部淘汰</h3><div class="guardrails"><div><span>c ≥ 0.7</span><b>高置信度才晋级 / 淘汰</b></div><div><span>c &lt; 0.7</span><b>双方都保留</b></div></div><p>World Model 是局部比较器，不是全局规划器。</p></article>
+    </div>
+  </div>
+</Slide>

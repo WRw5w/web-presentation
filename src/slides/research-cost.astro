@@ -1,0 +1,16 @@
+---
+import Slide from '@/components/Slide.astro';
+const { initial } = Astro.props;
+---
+
+<Slide title="研究成本：消耗的是中转站 Pro 额度" section="08 / REPRODUCTION" class="research-cost-slide" initial={initial}>
+  <div class="slide-body research-cost-layout" data-audit-bound>
+    <div class="title-row"><div><p class="eyebrow reasoning-text">RESEARCH COST / FULL REPRODUCTION</p><h2>从本次复现，估算<span class="accent-reasoning">全量实验成本</span></h2></div><p class="title-note">中转站 Pro 换算口径<br>¥0.17 / $1 平台额度</p></div>
+    <div class="cost-comparison">
+      <article class="cost-scenario current"><header><span>本次复现</span><strong>1 / 10 数据</strong></header><div class="cost-line"><span>搭建与摸索</span><b>$3,661 × 0.17</b><strong>¥622.37</strong></div><div class="cost-line"><span>模型消耗</span><b>$686 × 0.17</b><strong>¥116.62</strong></div><footer><span>本次总成本</span><strong>¥738.99</strong><b>约 5 小时</b></footer></article>
+      <div class="cost-scale-arrow"><span>规模 ×10</span><i>→</i><b>线性估算</b></div>
+      <article class="cost-scenario full"><header><span>预估全量</span><strong>18,438 对</strong></header><div class="cost-line"><span>额外搭建摸索</span><b>$2,000 × 0.17</b><strong>¥340.00</strong></div><div class="cost-line"><span>全量模型消耗</span><b>$6,860 × 0.17</b><strong>¥1,166.20</strong></div><footer><span>预估全量成本</span><strong>¥1,506.20</strong><b>约 50 小时</b></footer></article>
+    </div>
+    <div class="cost-verdict"><b>估算边界</b><span>按 1/10 实验的消耗与速度线性外推；实际成本会随缓存命中、失败重试、并发和额外调试变化。</span></div>
+  </div>
+</Slide>

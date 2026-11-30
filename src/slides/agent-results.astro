@@ -1,0 +1,17 @@
+---
+import Slide from '@/components/Slide.astro';
+import { media } from '@/lib/media.js';
+const { initial } = Astro.props;
+---
+
+<Slide title="实战成绩：更快、更广，也更强" section="05 / PAPER RESULTS" class="agent-results-slide" initial={initial}>
+  <div class="slide-body agent-results-layout" data-audit-bound>
+    <div class="title-row"><div><p class="eyebrow evidence-text">AGENT-LEVEL RESULTS</p><h2>把预测器接入搜索后：<span class="accent-evidence">更快、更广，也更强</span></h2></div><p class="title-note">5 tasks · 3 runs/task · 12h<br>三张图必须放在一起看</p></div>
+    <div class="agent-result-grid">
+      <article><figure><img src={media("assets/paper-figures/agent-01.png")} alt="各任务 Beat Ratio 对比"></figure><div><b>结果</b><strong>0.695 → 0.739</strong><span>绝对 +4.4 pp · 相对约 +6.3%</span></div></article>
+      <article><figure><img src={media("assets/paper-figures/agent-02.png")} alt="随执行时间变化的平均 Beat Ratio"></figure><div><b>速度</b><strong>平均 6×</strong><span>更早达到峰值表现</span></div></article>
+      <article><figure><img src={media("assets/paper-figures/agent-03.png")} alt="各任务探索节点数量对比"></figure><div><b>宽度</b><strong>平均 3.2×</strong><span>同样预算探索更多节点</span></div></article>
+    </div>
+    <div class="agent-result-chain"><span>低成本预测减少盲跑</span><i>→</i><span>预算换成更宽探索</span><i>→</i><strong>真实执行仍负责最终验证</strong></div>
+  </div>
+</Slide>

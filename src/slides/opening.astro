@@ -1,0 +1,21 @@
+---
+import Slide from '@/components/Slide.astro';
+const { initial } = Astro.props;
+---
+
+<Slide title="从自动刷榜到执行前预测" section="00 / OPENING" class="slide-cover" clean initial={initial}>
+  <div class="cover-grid" aria-hidden="true"></div>
+  <div class="cover-signal signal-a"></div>
+  <div class="cover-signal signal-b"></div>
+  <div class="slide-body cover-body" data-audit-bound>
+    <div class="cover-meta mono">AUTO RESEARCH · GROUP MEETING · 2026</div>
+    <div class="cover-rule"></div>
+    <h1 class="cover-title"><span>从自动刷榜</span><span class="cover-arrow">到</span><span class="accent-reasoning">执行前预测</span></h1>
+    <p class="cover-subtitle">一个证据驱动的机器学习实验系统，如何从 Agent Loop 走向 ForeAgent</p>
+    <p class="cover-presenter"><span>西南石油大学</span><i></i><strong>张程晰</strong></p>
+    <div class="cover-path" aria-label="演讲主线">
+      <span>长期运行</span><i></i><span>多 Agent 协作</span><i></i><span>真实执行</span><i></i><span>候选预筛选</span>
+    </div>
+  </div>
+  <div class="cover-mark mono">AR / 01</div>
+</Slide>

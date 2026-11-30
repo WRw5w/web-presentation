@@ -1,0 +1,15 @@
+---
+import Slide from '@/components/Slide.astro';
+import { media } from '@/lib/media.js';
+const { initial } = Astro.props;
+---
+
+<Slide title="预测能力不是靠自评，而是由真实执行轨迹标注" section="05 / PAPER EVIDENCE" initial={initial}>
+  <div class="slide-body paper-evidence-layout" data-audit-bound>
+    <div class="title-row">
+      <div><p class="eyebrow evidence-text">PROVENANCE BEFORE PREDICTION</p><h2>预测能力不是靠自评，<br>而是由<span class="accent-evidence">真实执行轨迹</span>标注</h2></div>
+      <p class="title-note">AIDE + AutoMind<br>MLE-bench 真实轨迹</p>
+    </div>
+    <figure class="paper-diagram-frame evidence-chain-frame"><img src={media("assets/flows/08-preference-evidence-chain.svg")} alt="从二十六个任务到一万八千四百三十八个真实标签方案对的证据链"></figure>
+  </div>
+</Slide>

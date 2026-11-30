@@ -1,0 +1,21 @@
+---
+import Slide from '@/components/Slide.astro';
+const { initial } = Astro.props;
+---
+
+<Slide title="好结果背后是一套可重复系统" section="01 / RESULT" class="system-thesis-slide" initial={initial}>
+  <div class="slide-body system-thesis-layout" data-audit-bound>
+    <p class="eyebrow">TODAY'S POINT</p>
+    <h2>这个项目的主线，是从<span class="accent-observer">自动刷榜</span>走向<span class="accent-reasoning">执行前预测</span></h2>
+    <div class="thesis-chain">
+      <article><span>01</span><h3>自动刷榜</h3><p>先让 Agent 能持续训练、提交、抓分。</p></article>
+      <i></i>
+      <article><span>02</span><h3>可重复系统</h3><p>解决等待、唤醒、回报、状态所有权。</p></article>
+      <i></i>
+      <article><span>03</span><h3>策略搜索</h3><p>让实验不只是跑，而是有记忆地改进。</p></article>
+      <i></i>
+      <article><span>04</span><h3>执行前预测</h3><p>最后把论文引入：先筛候选，再花 GPU。</p></article>
+    </div>
+    <div class="thesis-bottom"><strong>所以我不会只讲一个分数。</strong><span>我要讲的是：为什么一个 Agent 系统能稳定地走到这个分数，以及下一步为什么自然会走向 ForeAgent。</span></div>
+  </div>
+</Slide>

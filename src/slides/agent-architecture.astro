@@ -1,0 +1,24 @@
+---
+import Slide from '@/components/Slide.astro';
+import ZoomSurface from '@/components/ZoomSurface.astro';
+import { media } from '@/lib/media.js';
+const { initial } = Astro.props;
+---
+
+<Slide title="单 Agent、Subagent，还是 Agent Team" section="03 / AGENT ARCHITECTURE" class="original-flow-slide" initial={initial}>
+  <div class="slide-body flow-slide-body">
+    <div class="title-row" data-audit-bound>
+      <div><p class="eyebrow reasoning-text">FLOW 04 · Agent 架构</p><h2>Agent 数量不是目标，生命周期所有权才是</h2></div>
+      <p class="title-note">同一张图里比较单 Agent、<br>Subagent 和 Agent Team。</p>
+    </div>
+    <ZoomSurface class="svg-zoom-surface wide-svg" audit cameras={[
+        { x: 0, y: 0, scale: 1, label: "三种架构全图" },
+        { x: 430, y: 0, scale: 1.45, label: "第一次放大 · 之后手动拖动" },
+    ]}>
+      <div class="diagram-world svg-world architecture-svg-world">
+        <img src={media("assets/flows/04-architecture.svg")} alt="原始 Agent 架构流程图">
+      </div>
+      <div class="camera-badge mono"></div>
+    </ZoomSurface>
+  </div>
+</Slide>

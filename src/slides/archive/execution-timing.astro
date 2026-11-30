@@ -1,0 +1,11 @@
+---
+import Slide from '@/components/Slide.astro';
+import { media } from '@/lib/media.js';
+const { initial } = Astro.props;
+---
+
+<Slide title="执行前预测：数小时执行与数秒推理" section="05 / PAPER EVIDENCE" class="execution-overview-slide" initial={initial}>
+  <figure class="execution-overview-figure" data-audit-bound>
+    <img src={media("assets/paper/top-zh-CN.png")} alt="传统机器学习智能体与执行前预测的中文对比图">
+  </figure>
+</Slide>

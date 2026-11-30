@@ -2,6 +2,8 @@
 tmp/
 **/tmp/
 node_modules/
+/.astro/
+/dist/
 *.log
 # local editor/system files
 .vscode/

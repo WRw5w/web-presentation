@@ -1,0 +1,18 @@
+---
+import Slide from '@/components/Slide.astro';
+import { media } from '@/lib/media.js';
+const { initial } = Astro.props;
+---
+
+<Slide title="可能的创新点：五条可落地路线" section="07 / NEXT IMPROVEMENT" class="innovation-directions-slide" initial={initial}>
+  <div class="slide-body innovation-directions-layout" data-audit-bound>
+    <div class="title-row"><div><p class="eyebrow reasoning-text">POSSIBLE INNOVATIONS / DIRECTIONS</p><h2>可能的创新点：五条<span class="accent-reasoning">可落地路线</span></h2></div><p class="title-note">从 Pairwise Judge<br>继续走向搜索价值模型。</p></div>
+    <div class="innovation-directions-content">
+      <div class="innovation-direction-index">
+        <span><b>01</b>轨迹价值模型</span><span><b>02</b>Validation-Test Gap</span><span><b>03</b>Judge → Editor</span><span><b>04</b>跨任务检索增强</span><span><b>05</b>轻量奖励模型</span>
+        <strong>核心变化：从“选谁”扩展到“未来值不值得继续、应该怎样改”。</strong>
+      </div>
+      <figure class="innovation-directions-shot"><img src={media("assets/innovation/05-innovation-directions.png")} alt="轨迹价值模型、验证测试差距、反事实修正、跨任务检索与轻量奖励模型等创新方向"></figure>
+    </div>
+  </div>
+</Slide>

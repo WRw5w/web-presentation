@@ -1,0 +1,24 @@
+---
+import Slide from '@/components/Slide.astro';
+import { media } from '@/lib/media.js';
+const { initial } = Astro.props;
+---
+
+<Slide title="目前比较适合的 Kaggle 比赛" section="08 / SUMMER PLAN" class="kaggle-fit-slide" initial={initial}>
+  <div class="slide-body kaggle-fit-layout" data-audit-bound>
+    <div class="title-row">
+      <div><p class="eyebrow reasoning-text">CURRENT KAGGLE FIT</p><h2>目前比较适合的 <span class="accent-reasoning">Kaggle 比赛</span></h2></div>
+      <p class="title-note">OpenAI · Featured Code Competition<br>AI Agent Security</p>
+    </div>
+    <div class="kaggle-fit-content">
+      <div class="kaggle-fit-copy">
+        <span class="mono">WHY IT FITS</span>
+        <h3>AI Agent Security<br>Multi-Step Tool Attacks</h3>
+        <p>目标是寻找工具型 Agent 从不可信输入走向不安全动作的多步攻击路径，并产出可复现、可验证的结果。</p>
+        <div class="kaggle-fit-points"><span>Agent 工具调用</span><span>多步状态与轨迹</span><span>可复现评测</span></div>
+        <strong>与当前项目的 Agent 流程、执行边界和实验自动化经验高度重合。</strong>
+      </div>
+      <figure class="kaggle-fit-shot"><img src={media("assets/kaggle/ai-agent-security-competition.png")} alt="Kaggle AI Agent Security - Multi-Step Tool Attacks 比赛页面截图"></figure>
+    </div>
+  </div>
+</Slide>
