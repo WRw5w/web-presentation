@@ -1,6 +1,6 @@
 # Auto Research × ForeAgent 网页演示
 
-维护版用 Astro 静态构建，保留 1600 × 900 舞台和现有 37 个播放页的顺序，另将 16 个隐藏页保存在源码中。需要支持 Astro 7 的 Node.js 和本机 Chrome。当前项目使用 Node.js 24。
+维护版用 Astro 静态构建，使用 1600 × 900 舞台，目前有 38 个播放页和 16 个归档页。需要支持 Astro 7 的 Node.js 和本机 Chrome。当前项目使用 Node.js 24。
 
 ```powershell
 npm ci

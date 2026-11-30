@@ -1,0 +1,86 @@
+---
+import Slide from '@/components/Slide.astro';
+const { initial } = Astro.props;
+---
+
+<Slide title="后续｜最近半年解决的项目难题" section="10 / FOLLOW-UP" initial={initial}>
+  <div class="slide-body follow-up-layout" data-audit-bound>
+    <header>
+      <p class="eyebrow observer-text">后续</p>
+      <h2>最近半年解决的项目难题</h2>
+    </header>
+    <dl class="follow-up-progress" data-audit-bound>
+      <div>
+        <dt>任务唤醒</dt>
+        <dd><strong>Codex Queue 唤醒 Turn</strong><p>排队任务可以唤醒会话，启动新一轮执行。</p></dd>
+      </div>
+      <div>
+        <dt>调度可靠性</dt>
+        <dd><strong><code>turn/start</code> → <code>turn/completed</code></strong><p>发起执行后监听结束通知，并读取 Turn 的最终状态。</p></dd>
+      </div>
+      <div>
+        <dt>常驻看板</dt>
+        <dd><strong>看板 Worker 已合并</strong><p>已实现解锁和崩溃后重启。</p></dd>
+      </div>
+    </dl>
+    <a class="follow-up-source" href="https://developers.openai.com/siwc/token-sharing-open-source/codex-app-server" target="_blank" rel="noopener noreferrer">Codex App Server 接口文档 ↗</a>
+  </div>
+</Slide>
+
+<style>
+  .follow-up-layout {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .follow-up-progress {
+    margin: 42px 0 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .follow-up-progress > div {
+    display: grid;
+    grid-template-columns: 245px minmax(0, 1fr);
+    align-items: start;
+    padding: 24px 28px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .follow-up-progress > div:nth-child(odd) {
+    background: var(--surface-soft);
+  }
+
+  dt {
+    color: var(--observer);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  dd strong {
+    font-size: 32px;
+    line-height: 1.2;
+  }
+
+  code {
+    font-family: var(--mono);
+    font-size: .9em;
+  }
+
+  dd p {
+    margin-top: 8px;
+    font-size: 22px;
+  }
+
+  .follow-up-source {
+    align-self: flex-end;
+    margin-top: 20px;
+    color: var(--observer);
+    font-size: 17px;
+  }
+</style>

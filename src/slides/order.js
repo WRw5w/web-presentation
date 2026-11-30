@@ -37,4 +37,5 @@ export const slideOrder = [
   'research-cost',
   'gpu-budget',
   'acknowledgement',
+  'follow-up',
 ];
