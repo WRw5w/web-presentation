@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>做一个虚拟男友</title>
+  <link rel="stylesheet" href="_astro/index.Qv6h_3Sy.css">
+  <style>
+    .footer-brand { display: none !important; }
+    .story-brand::after { content: 'AI-HELP-CHAT × DISTILL-PIPELINE'; }
+    .metric-trio { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; margin-top: 52px; }
+    .metric-trio article { padding: 32px 28px; border: 1px solid var(--line); background: rgba(255,255,255,.85); }
+    .metric-trio article .metric-num { font-size: 56px; font-weight: 700; line-height: 1; letter-spacing: -2px; color: var(--observer, #38bdf8); }
+    .metric-trio article .metric-num.reasoning { color: var(--reasoning, #a78bfa); }
+    .metric-trio article .metric-num.evidence { color: var(--evidence, #34d399); }
+    .metric-trio article p { margin-top: 14px; font-size: 16px; color: var(--muted); line-height: 1.6; }
+    .metric-trio article strong { display: block; font-size: 20px; margin-top: 8px; }
+    .role-chain { display: grid; grid-template-columns: 1fr 36px 1fr 36px 1fr; align-items: stretch; gap: 0; margin-top: 48px; }
+    .role-chain article { padding: 28px; border: 1px solid var(--line); background: rgba(255,255,255,.85); }
+    .role-chain article .role-tag { font: 12px/1 var(--mono, monospace); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .role-chain article h3 { font-size: 26px; margin-top: 20px; }
+    .role-chain article p { font-size: 16px; margin-top: 12px; color: var(--muted); line-height: 1.65; }
+    .role-chain i { align-self: center; height: 1px; background: linear-gradient(90deg, var(--observer, #38bdf8), var(--reasoning, #a78bfa)); }
+    .role-chain .role-liaison h3 { color: var(--observer, #38bdf8); }
+    .role-chain .role-verify h3 { color: var(--evidence, #34d399); }
+    .role-verdict { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 18px; color: var(--muted); line-height: 1.65; }
+    .role-verdict b { color: var(--ink, #0c1624); }
+    .story-flow-surface { height: 660px; }
+    .story-flow-surface > .diagram-world { margin: 0; translate: -50% -50%; }
+  </style>
+</head>
+<body>
+  <div class="deck-shell" id="deck-shell">
+    <main class="deck" id="deck" aria-live="polite">
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 01 / COVER
+══════════════════════════════════════════════════════════ -->
+<section class="slide slide-cover" data-title="做一个虚拟男友" data-section="00 / COVER" data-clean="true">
+  <div class="cover-grid" aria-hidden="true"></div>
+  <div class="cover-signal signal-a"></div>
+  <div class="cover-signal signal-b"></div>
+  <div class="slide-body cover-body" data-audit-bound>
+    <div class="cover-meta mono story-brand"></div>
+    <div class="cover-rule"></div>
+    <h1 class="cover-title">
+      <span>做一个</span>
+      <span class="cover-arrow">虚拟</span>
+      <span class="accent-reasoning">男友</span>
+    </h1>
+    <p class="cover-subtitle">起因是 10 月份失恋了。想蒸馏自己送给对方当分手一周年礼物（雾</p>
+    <p class="cover-presenter"><span>张程晰</span></p>
+    <div class="cover-path" aria-label="演讲主线">
+      <span>失恋</span><i></i><span>想蒸馏自己</span><i></i><span>我的妈好累呀</span><i></i><span>重新设计</span>
+    </div>
+  </div>
+  <div class="cover-mark mono">STORY / 01</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 02 / FLOW 01 — 起点：失恋 → 虚拟男友（可缩放拖动大图）
+══════════════════════════════════════════════════════════ -->
+<section class="slide original-flow-slide" data-title="起点：从失恋到虚拟男友" data-section="00 / ORIGIN">
+  <div class="slide-body flow-slide-body">
+    <div class="title-row" data-audit-bound>
+      <div>
+        <p class="eyebrow observer-text">FLOW 01 · 起点</p>
+        <h2>失恋了，<span class="accent-observer">自然</span>就想到了虚拟女友</h2>
+      </div>
+      <p class="title-note">滚轮自由缩放、拖动平移；<br>空格按讲述顺序切换镜头。</p>
+    </div>
+    <div data-zoomable data-cameras='[
+      {"x":15,"y":57,"scale":1,"label":"全局旅程"},
+      {"x":450,"y":76,"scale":1.35,"label":"三个起点"},
+      {"x":-224,"y":44,"scale":1.32,"label":"假设成型"}
+    ]' data-min-scale="0.5" data-max-scale="3.2" data-audit-bound class="origin-surface zoom-surface story-flow-surface">
+      <div class="diagram-world origin-world" style="width: 1440px; height: 620px;">
+        <svg class="diagram-lines" viewBox="0 0 1440 560" aria-hidden="true" style="width:1440px;height:560px">
+          <defs><marker id="story-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#0369a1"></path></marker></defs>
+          <path d="M275 145 C350 145 365 260 440 260" class="line muted-line"></path>
+          <path d="M275 260 H440" class="line muted-line"></path>
+          <path d="M275 375 C350 375 365 260 440 260" class="line muted-line"></path>
+          <path d="M620 260 H700" class="line observer-line" marker-end="url(#story-arrow)"></path>
+          <path d="M860 260 H930" class="line observer-line" marker-end="url(#story-arrow)"></path>
+          <path d="M1090 260 H1150" class="line observer-line" marker-end="url(#story-arrow)"></path>
+        </svg>
+        <div class="origin-cluster-label mono">EMOTIONAL START</div>
+        <div class="diagram-node node-soft" style="left:70px;top:90px"><small>起点 · 2026.10</small><strong>失恋了</strong></div>
+        <div class="diagram-node node-soft" style="left:70px;top:205px"><small>自然联想</small><strong>虚拟女友</strong></div>
+        <div class="diagram-node node-soft" style="left:70px;top:320px"><small>理性分析</small><strong>no one is spice<br>理性做法是下一个</strong></div>
+        <div class="diagram-node node-observer node-wide" style="left:440px;top:205px"><small>但是发散了一下</small><strong>聊天记录就能<br>把一个人定得差不多</strong></div>
+        <div class="diagram-node node-reasoning" style="left:700px;top:205px"><small>那我有我自己所有的记忆</small><strong>蒸馏自己</strong></div>
+        <div class="diagram-node node-evidence" style="left:930px;top:205px"><small>送给前任当</small><strong>分手一周年<br>纪念礼物（雾</strong></div>
+        <div class="diagram-node node-soft" style="left:1150px;top:205px"><small>顺便</small><strong>学一下<br>软件工程（</strong></div>
+      </div>
+      <div class="camera-badge mono"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 03 / FLOW 02 — 假设：为什么聊天记录能蒸馏一个人
+══════════════════════════════════════════════════════════ -->
+<section class="slide search-question-slide" data-title="FLOW 02：假设成立的前提" data-section="01 / HYPOTHESIS">
+  <div class="slide-body search-question-layout" data-audit-bound>
+    <p class="eyebrow observer-text">FLOW 02 · 假设</p>
+    <h2>按道理只靠聊天记录就能把对方蒸馏个差不多——<br>那我有我自己所有的记忆呢？</h2>
+    <div class="search-equation">
+      <article>
+        <span>热恋期</span>
+        <strong>16,000 条聊天记录</strong>
+        <p>就这一段记录，理论上就能把对方定得差不多了</p>
+      </article>
+      <i>+</i>
+      <article>
+        <span>我的全部</span>
+        <strong>高中两年日记<br>+ 大学两年 AI 对话</strong>
+        <p>高中：要是忘记了时间，日记就是这段时间唯一的证明。大学不写日记了，但和 AI 的聊天、社交媒体上都有痕迹</p>
+      </article>
+      <i>=</i>
+      <article class="problem">
+        <span>假设</span>
+        <strong>蒸馏自己应该很不错（</strong>
+        <p>送给对方当分手一周年纪念礼物（雾</p>
+      </article>
+    </div>
+    <div class="paper-bridge">
+      <span>丰富的失恋经验（）？</span>
+      <b>先判断一下这个方案可不可行，因为我想将这个作为一个项目，学习一下软件工程</b>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 04 / FLOW 02 — 第一堵墙
+══════════════════════════════════════════════════════════ -->
+<section class="slide search-question-slide" data-title="FLOW 03：数据被锁在加密数据库" data-section="02 / OBSTACLE">
+  <div class="slide-body search-question-layout" data-audit-bound>
+    <p class="eyebrow uncertain-text">FLOW 03 · 第一堵墙</p>
+    <h2>MVP 做出来了，发现 OCR 非常慢。<br>直接读数据库又卡死。</h2>
+    <div class="search-equation">
+      <article>
+        <span>微信</span>
+        <strong>1.56 GB 加密库</strong>
+        <p>参考了 dev-chat 快速做了个版本，OCR 慢到没法用，而且没有历史。想到了 Moect，直接读数据库——结果每次 10 秒卡住</p>
+      </article>
+      <i>+</i>
+      <article>
+        <span>QQ</span>
+        <strong>重连就锁死 41–116 秒</strong>
+        <p>归档服务每次断线重连，逐行提交上千次，整个事件循环锁死，新消息要等快两分钟才可见</p>
+      </article>
+      <i>=</i>
+      <article class="problem">
+        <span>问题</span>
+        <strong>数据拿不到，蒸馏无从谈起</strong>
+        <p>想到了 deepseek-harness 的 snow man 和 Mect，然后加上刚学的数据库——于是问题变了</p>
+      </article>
+    </div>
+    <div class="paper-bridge">
+      <span>问题从"怎么蒸馏"变成了</span>
+      <b>怎么把这两个加密库读快？把这定义成一个明确的问题，然后喊 AI 干</b>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 05 / FLOW 03 — 把优化定义成明确的问题，喊 AI 干
+══════════════════════════════════════════════════════════ -->
+<section class="slide loop-code-slide" data-title="FLOW 04：工具成型" data-section="03 / TOOL">
+  <div class="slide-body loop-code-layout" data-audit-bound>
+    <div class="title-row">
+      <div>
+        <p class="eyebrow evidence-text">FLOW 04 · 工具成型</p>
+        <h2>问题定义好了就喊 AI 干——<br>把<span class="accent-evidence">根因、约束、验收标准</span>写进去</h2>
+      </div>
+      <p class="title-note">生成式软件工程学到了：<br>需求、设计、编码、测试分开。</p>
+    </div>
+    <div class="loop-code-stage">
+      <div class="code-window-head"><span></span><span></span><span></span><b>optimization_problem.py</b></div>
+      <pre><code><span class="code-name">BASELINE</span>  = <span class="code-string">"read_messages(45) → 10,139.9 ms"</span>
+<span class="code-name">ROOT_CAUSE</span> = <span class="code-string">"预分配全零尾页触发整库 HMAC 回滚重扫"</span>
+<span class="code-name">CONSTRAINT</span> = <span class="code-string">"必须保留真实密文页 HMAC-SHA512 验签"</span>
+
+<span class="code-name">SOLUTION</span>  = <span class="code-string">"裁剪 _ZERO_PAGE + memoryview 零拷贝 + 未变分片快照复用"</span>
+<span class="code-name">VERIFY</span>    = <span class="code-string">"40.4 ms · 251x · 201/201 tests pass"</span></code></pre>
+      <div class="code-reading"><span>问题定义清楚</span><i>→</i><span class="model-choice">交给 AI 执行</span><i>→</i><span>人工验收指标</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 06 / EVIDENCE — 工具成型指标
+══════════════════════════════════════════════════════════ -->
+<section class="slide" data-title="EVIDENCE：三大核心指标" data-section="03 / TOOL">
+  <div class="slide-body" style="padding: 60px 72px;" data-audit-bound>
+    <p class="eyebrow evidence-text">EVIDENCE · AI 干完之后</p>
+    <h2 style="font-size:36px; margin-top:16px;">之后好多了（</h2>
+    <div class="metric-trio">
+      <article>
+        <div class="metric-num">251×</div>
+        <strong>微信读取从 10 秒变 40ms</strong>
+        <p>找到了根因：Windows 预分配的全零尾页每次触发整库回滚。裁掉就好了</p>
+      </article>
+      <article>
+        <div class="metric-num reasoning">100–150×</div>
+        <strong>QQ 重连不再锁死</strong>
+        <p>逐行提交改成每 150 条一批。事件循环不堵了，新消息 1.5 秒就能看到</p>
+      </article>
+      <article>
+        <div class="metric-num evidence">201/201</div>
+        <strong>测试全绿</strong>
+        <p>180 个客户端测试 + 21 个归档服务测试，工具可以用了，可以开始蒸馏了</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 07 / FLOW 05 — 第一版蒸馏：跟坨狗屎一样
+══════════════════════════════════════════════════════════ -->
+<section class="slide search-question-slide" data-title="FLOW 05：第一版蒸馏失败" data-section="04 / FAILURE">
+  <div class="slide-body search-question-layout" data-audit-bound>
+    <p class="eyebrow uncertain-text">FLOW 05 · 失败</p>
+    <h2>有了聊天记录，就开始蒸馏了。<br>第一版的结果跟坨狗屎一样。</h2>
+    <div class="search-equation">
+      <article>
+        <span>方案</span>
+        <strong>Codex 先把每个小段<br>概括成小总结</strong>
+        <p>然后再把这些分段的总结合并。看起来合理：分段处理，逐层汇总</p>
+      </article>
+      <i>+</i>
+      <article>
+        <span>实际</span>
+        <strong>压缩率高到离谱<br>+ GPT 写作烂</strong>
+        <p>大模型每次输出就 2000 token，几十万字的记录塞进去，出来就剩那么点东西，写作水平还特别垃圾</p>
+      </article>
+      <i>=</i>
+      <article class="problem">
+        <span>结果</span>
+        <strong>分块不知前因后果<br>= 事件列表</strong>
+        <p>每块独立处理，模型根本不知道前后的脉络。蒸出来的是一坨事件列表，不是一个人</p>
+      </article>
+    </div>
+    <div class="paper-bridge">
+      <span>我的妈，好累呀</span>
+      <b>分块本身就会把情感脉络杀死。这不是模型的问题，是做法的问题</b>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 08 / FLOW 06 — 第二版：Gemini + 更多数据 + 三角色
+══════════════════════════════════════════════════════════ -->
+<section class="slide" data-title="FLOW 06：第二版蒸馏" data-section="05 / REDESIGN">
+  <div class="slide-body" style="padding: 48px 72px;" data-audit-bound>
+    <p class="eyebrow reasoning-text">FLOW 06 · 吸取教训</p>
+    <h2 style="font-size:34px; margin-top:14px;">
+      让 Gemini 来做第二版。数据加进来，<span class="accent-reasoning">架构也换了</span>
+    </h2>
+    <div class="role-chain" style="grid-template-columns: 1fr 32px 1fr 32px 1fr; margin-top: 36px;">
+      <article class="role-liaison">
+        <div class="role-tag">先 · 加入更多数据</div>
+        <h3>日记也放进来了</h3>
+        <p>光聊天记录不够。日记、聊天记录、还有其他渠道的信息一起蒸馏——工程项目变大了很多</p>
+      </article>
+      <i></i>
+      <article>
+        <div class="role-tag">然后 · 干活审查派活分开</div>
+        <h3>三个角色隔离</h3>
+        <p>软件工程里常用的架构：一个总负责人跟我聊怎么派活，他再派给干活的和审查的。一个大的管两个小的，各自管自己的子代理</p>
+      </article>
+      <i></i>
+      <article class="role-verify">
+        <div class="role-tag">和派活的讨论出</div>
+        <h3>伪因果掩码</h3>
+        <p>后面的能看到前面的，前面的不能看到后面的。分块大小也调了，让每次输出的压缩率好一些</p>
+      </article>
+    </div>
+    <div class="dual-distill" style="display:grid; grid-template-columns:1fr 1fr; gap:32px; margin-top:36px;">
+      <article style="padding:36px 32px; border:1px solid var(--line); background:rgba(255,255,255,.85); border-radius:12px;">
+        <div style="font:12px/1 var(--mono, monospace); letter-spacing:.12em; color:var(--muted); text-transform:uppercase;">LINE A · 时间局部性</div>
+        <h3 style="font-size:28px; margin-top:16px; color:var(--observer, #38bdf8);">时间局部性蒸馏</h3>
+        <p style="font-size:17px; margin-top:14px; color:var(--muted); line-height:1.75;">
+          同一时间的各个不同东西对齐成一个时间窗口。同一个时间段我做的事情是有关联的——那个时间在忙什么、心情怎么样，上下文是连续的。切窗的时候按沉默谷切，不打断正在发生的事
+        </p>
+      </article>
+      <article style="padding:36px 32px; border:1px solid var(--line); background:rgba(255,255,255,.85); border-radius:12px;">
+        <div style="font:12px/1 var(--mono, monospace); letter-spacing:.12em; color:var(--muted); text-transform:uppercase;">LINE B · 渠道局部性</div>
+        <h3 style="font-size:28px; margin-top:16px; color:var(--evidence, #34d399);">渠道局部性蒸馏</h3>
+        <p style="font-size:17px; margin-top:14px; color:var(--muted); line-height:1.75;">
+          每个渠道各自蒸馏，后面核对。同一个渠道里我看做的事情是有深刻含义的——日记里写的是心事，AI 对话里聊的是思考，聊天记录里是日常。各渠道蒸完再交叉对照，脉络不会混
+        </p>
+      </article>
+    </div>
+    <div class="role-verdict" style="margin-top:32px;">
+      <b>蒸出了一份报告。现在还没太敢看，感觉太刻骨铭心了。</b>
+      但比 GPT 那坨要好多了（
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 09 / DIAGRAM — 架构图
+══════════════════════════════════════════════════════════ -->
+<section class="slide original-flow-slide" data-title="架构图" data-section="05 / REDESIGN">
+  <div class="slide-body flow-slide-body">
+    <div class="title-row" data-audit-bound>
+      <div>
+        <p class="eyebrow reasoning-text">DIAGRAM · 最终架构</p>
+        <h2>蒸馏管线全图</h2>
+      </div>
+      <p class="title-note">滚轮自由缩放、拖动平移；<br>空格按讲述顺序切换镜头。</p>
+    </div>
+    <div data-zoomable data-cameras='[
+      {"x":0,"y":0,"scale":0.44,"label":"全图"},
+      {"x":0,"y":294,"scale":0.9,"label":"上半段"},
+      {"x":0,"y":-350,"scale":0.9,"label":"下半段"}
+    ]' data-min-scale="0.3" data-max-scale="3.0" data-audit-bound class="svg-zoom-surface zoom-surface story-flow-surface">
+      <div class="diagram-world svg-world" style="width:881px; height:1423px;">
+        <img src="assets/mermaid-diagram.svg" alt="蒸馏管线架构图" style="width:881px; height:1423px; display:block;">
+      </div>
+      <div class="camera-badge mono"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 10 / CONCLUSION
+══════════════════════════════════════════════════════════ -->
+<section class="slide slide-conclusion" data-title="这两件事是同一条线上的" data-section="06 / TAKEAWAY" data-clean="true">
+  <div class="slide-body conclusion-layout" data-audit-bound>
+    <p class="eyebrow">TAKEAWAY</p>
+    <h2>这个项目我学了<span class="accent-observer">软件工程</span>，<br>顺带做了个<span class="accent-reasoning">虚拟男友（</span></h2>
+    <div class="conclusion-words">
+      <span>失恋<small>START</small></span><i></i>
+      <span>OCR 太慢<small>OBSTACLE</small></span><i></i>
+      <span>喊 AI 干<small>TOOL</small></span><i></i>
+      <span>蒸馏重来<small>REDESIGN</small></span>
+    </div>
+    <div class="conclusion-line"></div>
+    <div class="conclusion-next">
+      <span class="mono">MORE / 博客详情页</span>
+      <p>完整指标和代码在 ai-help-chat 和 distill-pipeline 项目页。蒸馏结果还没出来，丰富的失恋经验（</p>
+    </div>
+  </div>
+  <div class="cover-mark mono">STORY / 09</div>
+</section>
+
+    </main>
+
+    <div id="deck-ui" class="deck-ui" aria-label="演示控制栏" hidden>
+      <button type="button" data-action="prev" aria-label="上一页">←</button>
+      <button type="button" data-action="overview" aria-label="幻灯片概览" aria-pressed="false">▦</button>
+      <button type="button" data-action="review" aria-label="开启批改者模式" aria-pressed="false">✏</button>
+      <button type="button" data-action="next" aria-label="下一页">→</button>
+    </div>
+    <div id="overview" class="overview" hidden aria-label="幻灯片列表">
+      <div id="overview-grid" class="overview-grid"></div>
+    </div>
+    <div id="qa-report" hidden></div>
+    <div id="review-tools" class="review-tools" hidden>
+      <button type="button" data-review-action="pen" class="active">笔</button>
+      <button type="button" data-review-action="eraser">橡皮</button>
+      <button type="button" data-review-action="undo">撤销</button>
+      <button type="button" data-review-action="clear">清空</button>
+      <input type="color" id="review-color" value="#e05b6b">
+      <input type="range" id="review-width" min="2" max="24" value="4">
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // patch footer brand after chrome is built
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        document.querySelectorAll('.footer-brand').forEach(el => {
+          el.textContent = 'AI-HELP-CHAT × DISTILL-PIPELINE';
+          el.style.display = '';
+        });
+      }, 0);
+    });
+  </script>
+</body>
+</html>
