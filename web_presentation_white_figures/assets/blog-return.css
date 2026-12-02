@@ -1,0 +1,26 @@
+.blog-return {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  z-index: 10000;
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1px solid #d4dae2;
+  border-radius: 6px;
+  background: #fff;
+  color: #24364b;
+  font: 600 13px/1.2 system-ui, sans-serif;
+  text-decoration: none;
+}
+.blog-return:hover,
+.blog-return:focus-visible {
+  color: #075985;
+  outline: 2px solid #075985;
+  outline-offset: 2px;
+}
+@media print {
+  .blog-return { display: none; }
+}
