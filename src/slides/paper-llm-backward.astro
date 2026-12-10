@@ -1,0 +1,69 @@
+---
+import Slide from '@/components/Slide.astro';
+import '@/components/post-reading.css';
+const { initial } = Astro.props;
+---
+
+<Slide title="拜读老师论文的理解（三）｜大模型动态语义回推与防幻觉闭环" section="12 / PAPER REFLECTION" initial={initial}>
+  <div class="slide-body pr-layout" data-audit-bound>
+    <header class="title-row">
+      <div>
+        <p class="eyebrow reasoning-text">PAPER REFLECTION · 03 / LLM BACKWARD &amp; VERIFICATION</p>
+        <h2>大模型<span class="accent-reasoning">动态语义往回走</span>：双角色解耦 + 执行验证防幻觉</h2>
+      </div>
+      <p class="title-note">动态语义逆向 → 找洞/编答案解耦<br>→ 真实状态机验证拦截幻觉</p>
+    </header>
+
+    <div class="pr-content">
+      <div class="sm-loop-grid">
+        <section class="pr-panel panel-reasoning">
+          <div>
+            <div class="pr-panel-kicker">STEP 01 &amp; 02 · SEMANTIC BACKWARD + ROLE DECOUPLING</div>
+            <h3>语义层动态“往回走”与双模块复杂度解耦</h3>
+            <p class="pr-panel-lead">针对 Fuzzing 未覆盖点与函数指针/系统调用跳转，利用大模型的<strong>语义理解</strong>做动态逆向转换，并将任务解耦为两个专职模块：</p>
+          </div>
+
+          <div class="sm-roles-pair">
+            <div class="sm-role-card">
+              <small>AGENT A · VULN / PATH FINDER</small>
+              <strong>负责“找漏洞”</strong>
+              <p>理解动态调用链与系统调用语义，从疑似脆弱点<strong>沿状态机往回推</strong>，提炼到达该点的语义前置条件。</p>
+            </div>
+            <div class="sm-role-card synth">
+              <small>AGENT B · INPUT SYNTHESIZER</small>
+              <strong>负责“编答案”</strong>
+              <p>接收逆向出的路径约束，定向构造或变异出高概率触发该未覆盖分支的<strong>具体测试输入 / 种子</strong>。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="pr-panel">
+          <div>
+            <div class="pr-panel-kicker">STEP 03 · DETERMINISTIC GROUNDING GATE</div>
+            <h3>真实运行验证：把大模型幻觉关进确定性笼子</h3>
+            <p class="pr-panel-lead">语义逆向不是形式化证明，模型“往回推”和“编答案”难免夹杂路径幻觉，必须靠真实状态机执行闭环兜底：</p>
+          </div>
+
+          <div class="sm-verify-steps">
+            <div class="sm-vstep">
+              <b>EXECUTE</b>
+              <span>将“编出的答案”喂回编译后的真实程序 / Fuzzer 跑动态轨迹。</span>
+            </div>
+            <div class="sm-vstep">
+              <b>GROUNDED ✓</b>
+              <span>真实命中未覆盖目标分支或触发 Sanitizer 崩溃 → 确认为有效漏洞路径并沉淀。</span>
+            </div>
+            <div class="sm-vstep reject">
+              <b>HALLUCINATED ✗</b>
+              <span>实际状态转移在中途偏离预期 → 判定为语义幻觉，采集真实偏离点反馈重推。</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <p class="pr-strip evidence">
+      <strong>完整技术路线：</strong><code>编译后状态机</code> → <code>静态方法遇动态调用受阻</code> → <code>LLM 语义逆向往回走（找漏洞 × 编答案解耦）</code> → <code>真实执行验证过滤幻觉</code>。
+    </p>
+  </div>
+</Slide>

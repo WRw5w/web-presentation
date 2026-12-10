@@ -46,4 +46,8 @@ export const slideOrder = [
   'post-reading-complexity',
   'post-reading-memory',
   'post-reading-questions',
+  'paper-state-machine',
+  'paper-static-limits',
+  'paper-llm-backward',
+  'paper-compile-annotation',
 ];

@@ -1,0 +1,62 @@
+---
+import Slide from '@/components/Slide.astro';
+import '@/components/post-reading.css';
+const { initial } = Astro.props;
+---
+
+<Slide title="拜读老师论文的延伸追问｜能否在编译与测试期前置植入语义注释？" section="12 / PAPER REFLECTION" initial={initial}>
+  <div class="slide-body pr-layout" data-audit-bound>
+    <header class="title-row">
+      <div>
+        <p class="eyebrow observer-text">PAPER REFLECTION · 04 / EXTENDED QUESTION</p>
+        <h2>延伸追问：能否在<span class="accent-observer">编译与测试期</span>直接植入语义注释？</h2>
+      </div>
+      <p class="title-note">既然最终仍要靠语义导向，<br>能否跳过“编译擦除后再事后逆向”？</p>
+    </header>
+
+    <div class="pr-content">
+      <div class="sm-compare-lanes">
+        <section class="sm-lane">
+          <div class="sm-lane-head">
+            <strong>事后逆向路线（编译完成后再回头猜语义）</strong>
+            <span>POST-HOC SEMANTIC REVERSE</span>
+          </div>
+          <div class="sm-lane-steps">
+            <div class="sm-step-pill">源码具备完整语义</div>
+            <i>→</i>
+            <div class="sm-step-pill pain">编译成二进制<br><b>高层语义被擦除</b></div>
+            <i>→</i>
+            <div class="sm-step-pill pain">Fuzzing 卡壳后<br><b>反编译 / LLM 逆向猜语义</b></div>
+            <i>→</i>
+            <div class="sm-step-pill">构造输入再反复验证</div>
+          </div>
+        </section>
+
+        <section class="sm-lane proposed">
+          <div class="sm-lane-head">
+            <strong>我的直觉设想：编译 / 软件测试期前置植入语义注释（Compile-Time Semantic Tagging）</strong>
+            <span>PROPOSED SHIFT-LEFT IDEA</span>
+          </div>
+          <div class="sm-lane-steps">
+            <div class="sm-step-pill">测试构建期<br>掌握源码与编译链</div>
+            <i>→</i>
+            <div class="sm-step-pill gain">编译时直接为分支/指针/Syscall<br>写入结构化语义注释表</div>
+            <i>→</i>
+            <div class="sm-step-pill gain">测试运行时实时吐出<br>当前卡住点的原生语义</div>
+            <i>→</i>
+            <div class="sm-step-pill">跳过反编译逆向<br>LLM 直接按注释编答案</div>
+          </div>
+        </section>
+      </div>
+
+      <div class="pr-dual-goals">
+        <div><span>MOTIVATION</span><strong>为什么这么想：</strong>内部软件测试阶段本来就还没发布结束、握有编译权，没必要等语义丢光了再花大代价反编译猜一遍。</div>
+        <div><span>ASK ADVISOR</span><strong>想向老师请教：</strong>这种“编译期语义插桩 + 运行时语义导向 Fuzzing”是否可行？主要受限于闭源二进制场景，还是插桩开销与优化干扰？</div>
+      </div>
+    </div>
+
+    <p class="pr-strip">
+      <strong>小结：</strong>从学习老师论文的<strong>“状态机动态语义回推 + 执行防幻觉”</strong>出发，很想听听您对<strong>“把语义标注左移到编译/测试期”</strong>这一外行直觉的批评指正。
+    </p>
+  </div>
+</Slide>

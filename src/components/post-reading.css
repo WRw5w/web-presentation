@@ -5,7 +5,7 @@
 }
 
 .pr-layout .title-note {
-  max-width: 310px;
+  max-width: 340px;
 }
 
 .pr-layout code {
@@ -591,5 +591,292 @@
   margin: 0;
   font-size: 16.5px;
   line-height: 1.44;
+  color: var(--muted);
+}
+
+/* Slides 47-50: Paper Reading & State-Machine Vulnerability Reflection */
+.sm-chain {
+  display: grid;
+  grid-template-columns: 1fr auto 1.15fr auto 1.25fr;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.sm-node {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--observer);
+  background: var(--surface);
+}
+
+.sm-node.compiled {
+  border-top-color: var(--reasoning);
+}
+
+.sm-node.blindspot {
+  border-top-color: var(--failure);
+  background: rgba(190, 18, 60, 0.025);
+}
+
+.sm-node-tag {
+  font: 600 12px/1 var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--observer);
+  margin-bottom: 6px;
+}
+
+.sm-node.compiled .sm-node-tag {
+  color: var(--reasoning);
+}
+
+.sm-node.blindspot .sm-node-tag {
+  color: var(--failure);
+}
+
+.sm-node h3 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.sm-node p {
+  margin: 0;
+  font-size: 17.5px;
+  line-height: 1.46;
+  color: var(--muted);
+}
+
+.sm-formula-bar {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  align-items: center;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.sm-formula-badge {
+  padding: 14px 18px;
+  background: var(--surface-soft);
+  border-right: 1px solid var(--line);
+  font: 700 15px/1.35 var(--mono);
+  color: var(--observer);
+}
+
+.sm-formula-desc {
+  padding: 14px 20px;
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+/* Slide 48: Static Break Diagram */
+.sm-break-flow {
+  display: grid;
+  grid-template-columns: 1fr auto 1.15fr auto 1.15fr;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.sm-break-box {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+}
+
+.sm-break-box small {
+  display: block;
+  font: 600 11.5px/1 var(--mono);
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+
+.sm-break-box strong {
+  display: block;
+  font-size: 19px;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.sm-break-box span {
+  display: block;
+  font-size: 15.5px;
+  line-height: 1.38;
+  color: var(--muted);
+}
+
+.sm-break-box.wall {
+  border: 1.5px dashed var(--failure);
+  background: rgba(190, 18, 60, 0.04);
+}
+
+.sm-break-box.wall small,
+.sm-break-box.wall strong {
+  color: var(--failure);
+}
+
+/* Slide 49: Backward Reasoning + Dual Agents + Verification Loop */
+.sm-loop-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 20px;
+}
+
+.sm-roles-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.sm-role-card {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--reasoning);
+  background: var(--surface-soft);
+}
+
+.sm-role-card.synth {
+  border-top-color: var(--observer);
+}
+
+.sm-role-card > small {
+  display: block;
+  font: 700 11.5px/1 var(--mono);
+  color: var(--reasoning);
+  margin-bottom: 5px;
+}
+
+.sm-role-card.synth > small {
+  color: var(--observer);
+}
+
+.sm-role-card > strong {
+  display: block;
+  font-size: 18.5px;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.sm-role-card p strong {
+  color: var(--text);
+}
+
+.sm-role-card p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.sm-verify-steps {
+  display: grid;
+  gap: 9px;
+  margin-top: 8px;
+}
+
+.sm-vstep {
+  display: grid;
+  grid-template-columns: 108px 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 13px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: var(--surface-soft);
+}
+
+.sm-vstep b {
+  font: 700 12.5px/1.2 var(--mono);
+  color: var(--evidence);
+}
+
+.sm-vstep.reject b {
+  color: var(--failure);
+}
+
+.sm-vstep span {
+  font-size: 16px;
+  line-height: 1.38;
+  color: var(--text);
+}
+
+/* Slide 50: Post-hoc vs Compile-Time Semantic Annotation */
+.sm-compare-lanes {
+  display: grid;
+  gap: 14px;
+}
+
+.sm-lane {
+  padding: 15px 18px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--muted);
+  background: var(--surface);
+}
+
+.sm-lane.proposed {
+  border-left-color: var(--evidence);
+  background: rgba(4, 120, 87, 0.025);
+}
+
+.sm-lane-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+
+.sm-lane-head strong {
+  font-size: 19.5px;
+  color: var(--text);
+}
+
+.sm-lane-head span {
+  font: 600 12.5px/1 var(--mono);
+  color: var(--muted);
+}
+
+.sm-lane.proposed .sm-lane-head span {
+  color: var(--evidence);
+}
+
+.sm-lane-steps {
+  display: grid;
+  grid-template-columns: 1fr auto 1.1fr auto 1.15fr auto 1.2fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.sm-step-pill {
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  font-size: 15.5px;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.sm-lane.proposed .sm-step-pill {
+  background: #ffffff;
+}
+
+.sm-step-pill.pain {
+  border-color: rgba(190, 18, 60, 0.45);
+  color: var(--failure);
+  background: rgba(190, 18, 60, 0.04);
+}
+
+.sm-step-pill.gain {
+  border-color: rgba(4, 120, 87, 0.5);
+  color: var(--evidence);
+  font-weight: 600;
+}
+
+.sm-lane-steps i {
+  font: normal 700 17px/1 var(--mono);
   color: var(--muted);
 }

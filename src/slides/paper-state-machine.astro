@@ -1,0 +1,60 @@
+---
+import Slide from '@/components/Slide.astro';
+import '@/components/post-reading.css';
+const { initial } = Astro.props;
+---
+
+<Slide title="拜读老师论文的理解（一）｜程序即编译后的状态机" section="12 / PAPER REFLECTION" initial={initial}>
+  <div class="slide-body pr-layout" data-audit-bound>
+    <header class="title-row">
+      <div>
+        <p class="eyebrow observer-text">PAPER REFLECTION · 01 / STATE MACHINE VIEW</p>
+        <h2>从算法竞赛视角理解漏洞挖掘：<span class="accent-observer">程序本质上是状态机</span></h2>
+      </div>
+      <p class="title-note">无网安 CTF 竞赛背景，<br>尝试从算法与状态转移视角切入</p>
+    </header>
+
+    <div class="pr-content">
+      <div class="sm-formula-bar">
+        <div class="sm-formula-badge">STATE TRANSITION<br>(Sₜ, input) → Sₜ₊₁</div>
+        <div class="sm-formula-desc">
+          诚实地说，我没有参加过网络安全竞赛，但从<strong>算法竞赛（ICPC / CCPC）与底层系统</strong>角度看，一切程序都是<strong>在状态与状态之间切换的状态机</strong>——找 Bug 本质上就是寻找一条通往异常崩溃态的可达路径。
+        </div>
+      </div>
+
+      <div class="sm-chain" aria-label="编译后状态机与模糊测试覆盖边界">
+        <article class="sm-node">
+          <div>
+            <div class="sm-node-tag">STAGE 01 · SOURCE SEMANTICS</div>
+            <h3>源码层：显式语义状态机</h3>
+            <p>源码阶段拥有清晰的类型约束、变量命名、模块意图与调用语义，人类很容易看懂每条转移边“想干什么”。</p>
+          </div>
+        </article>
+
+        <div class="pr-arch-arrow" aria-hidden="true"><span>→</span><small>COMPILE</small></div>
+
+        <article class="sm-node compiled">
+          <div>
+            <div class="sm-node-tag">STAGE 02 · COMPILED BINARY</div>
+            <h3>编译后：语义擦除的低层状态图</h3>
+            <p>现实测试面对的已经是<strong>编译后的状态机</strong>：高层业务语义被折叠成寄存器、内存偏移与机器指令跳转。</p>
+          </div>
+        </article>
+
+        <div class="pr-arch-arrow" aria-hidden="true"><span>→</span><small>FUZZING</small></div>
+
+        <article class="sm-node blindspot">
+          <div>
+            <div class="sm-node-tag">STAGE 03 · FUZZING FRONTIER</div>
+            <h3>模糊测试的正向盲区</h3>
+            <p>传统 Fuzzing 靠变异输入在状态图里<strong>正向随机碰撞</strong>，能扫过浅层状态，却极易卡在复杂校验与深层函数调用前，留下大量<strong>未覆盖状态点</strong>。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <p class="pr-strip">
+      <strong>问题锚点：</strong>当正向 Fuzzing 卡在编译后状态机的边界上时，如何跨越<strong>“没有覆盖到的深层点与复杂动态调用”</strong>，精准找到触发 Bug 的转移序列？
+    </p>
+  </div>
+</Slide>

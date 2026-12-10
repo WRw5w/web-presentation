@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light">
   <title>Auto Research × ForeAgent｜组会汇报（白色版）</title>
-<link rel="stylesheet" href="/web-presentation/web_presentation_white_figures/_astro/index.B0U_L1pz.css"></head>
+<link rel="stylesheet" href="/web-presentation/web_presentation_white_figures/_astro/index.B5QxvrLA.css"></head>
 <body>
   <a class="blog-return" href="https://wrw5w.github.io/"><span aria-hidden="true">←</span> 返回博客</a>
   <div class="deck-shell" id="deck-shell">
@@ -700,6 +700,7 @@
     <footer class="follow-up-source" data-astro-cid-rmgj3icn>
       <a href="?slide=39" data-astro-cid-rmgj3icn>TaskWatcher 实现与验证 ↗</a>
       <a href="?slide=43" data-astro-cid-rmgj3icn>近期论文阅读与新架构思考 ↗</a>
+      <a href="?slide=47" data-astro-cid-rmgj3icn>拜读老师论文的状态机思考 ↗</a>
       <a href="https://developers.openai.com/siwc/token-sharing-open-source/codex-app-server" target="_blank" rel="noopener noreferrer" data-astro-cid-rmgj3icn>Codex App Server 接口文档 ↗</a>
     </footer>
   </div>
@@ -1165,6 +1166,237 @@
 
     <p class="pr-strip reasoning">
       <strong>坦诚的现状：</strong>有持续读论文、写代码与拆解复杂系统的自驱力，目前最缺的是<strong>规范的科研方法论引导与可落地的评测锚点</strong>。
+    </p>
+  </div>
+
+</section><section class="slide" data-title="拜读老师论文的理解（一）｜程序即编译后的状态机" data-section="12 / PAPER REFLECTION">
+
+  <div class="slide-body pr-layout" data-audit-bound>
+    <header class="title-row">
+      <div>
+        <p class="eyebrow observer-text">PAPER REFLECTION · 01 / STATE MACHINE VIEW</p>
+        <h2>从算法竞赛视角理解漏洞挖掘：<span class="accent-observer">程序本质上是状态机</span></h2>
+      </div>
+      <p class="title-note">无网安 CTF 竞赛背景，<br>尝试从算法与状态转移视角切入</p>
+    </header>
+
+    <div class="pr-content">
+      <div class="sm-formula-bar">
+        <div class="sm-formula-badge">STATE TRANSITION<br>(Sₜ, input) → Sₜ₊₁</div>
+        <div class="sm-formula-desc">
+          诚实地说，我没有参加过网络安全竞赛，但从<strong>算法竞赛（ICPC / CCPC）与底层系统</strong>角度看，一切程序都是<strong>在状态与状态之间切换的状态机</strong>——找 Bug 本质上就是寻找一条通往异常崩溃态的可达路径。
+        </div>
+      </div>
+
+      <div class="sm-chain" aria-label="编译后状态机与模糊测试覆盖边界">
+        <article class="sm-node">
+          <div>
+            <div class="sm-node-tag">STAGE 01 · SOURCE SEMANTICS</div>
+            <h3>源码层：显式语义状态机</h3>
+            <p>源码阶段拥有清晰的类型约束、变量命名、模块意图与调用语义，人类很容易看懂每条转移边“想干什么”。</p>
+          </div>
+        </article>
+
+        <div class="pr-arch-arrow" aria-hidden="true"><span>→</span><small>COMPILE</small></div>
+
+        <article class="sm-node compiled">
+          <div>
+            <div class="sm-node-tag">STAGE 02 · COMPILED BINARY</div>
+            <h3>编译后：语义擦除的低层状态图</h3>
+            <p>现实测试面对的已经是<strong>编译后的状态机</strong>：高层业务语义被折叠成寄存器、内存偏移与机器指令跳转。</p>
+          </div>
+        </article>
+
+        <div class="pr-arch-arrow" aria-hidden="true"><span>→</span><small>FUZZING</small></div>
+
+        <article class="sm-node blindspot">
+          <div>
+            <div class="sm-node-tag">STAGE 03 · FUZZING FRONTIER</div>
+            <h3>模糊测试的正向盲区</h3>
+            <p>传统 Fuzzing 靠变异输入在状态图里<strong>正向随机碰撞</strong>，能扫过浅层状态，却极易卡在复杂校验与深层函数调用前，留下大量<strong>未覆盖状态点</strong>。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <p class="pr-strip">
+      <strong>问题锚点：</strong>当正向 Fuzzing 卡在编译后状态机的边界上时，如何跨越<strong>“没有覆盖到的深层点与复杂动态调用”</strong>，精准找到触发 Bug 的转移序列？
+    </p>
+  </div>
+
+</section><section class="slide" data-title="拜读老师论文的理解（二）｜传统静态分析的语义逆向瓶颈" data-section="12 / PAPER REFLECTION">
+
+  <div class="slide-body pr-layout" data-audit-bound>
+    <header class="title-row">
+      <div>
+        <p class="eyebrow observer-text">PAPER REFLECTION · 02 / STATIC ANALYSIS LIMITS</p>
+        <h2>为什么传统静态方法很难做<span class="accent-observer">跨动态调用的语义逆向</span>？</h2>
+      </div>
+      <p class="title-note">状态机 → 静态困难：<br>指针跳转与系统调用打断静态控制流</p>
+    </header>
+
+    <div class="pr-content">
+      <div class="pr-axes">
+        <article class="pr-axis-card">
+          <div class="pr-axis-head"><span>PRE-LLM PARADIGM · 大模型之前的常规手段</span><b>静态检查</b></div>
+          <h3>近似“强化版类型检查”与静态图推导</h3>
+          <p>大模型出现前，辅助分析更多依赖<strong>静态规则检查、类型/数据流约束与符号推导</strong>，擅长捕捉语法和局部确定性缺陷。</p>
+        </article>
+        <article class="pr-axis-card axis-context">
+          <div class="pr-axis-head"><span>FUNDAMENTAL WALL · 静态方法的硬瓶颈</span><b>动态断链</b></div>
+          <h3>缺乏运行时语义，难以逆向还原动态意图</h3>
+          <p>面对 Fuzzing 未覆盖的深层函数调用，静态方法很难从编译产物<strong>在语义层逆向回答“究竟什么业务输入能走到这里”</strong>。</p>
+        </article>
+      </div>
+
+      <div class="sm-break-flow" aria-label="间接指针与系统调用导致的静态断链示意">
+        <div class="sm-break-box">
+          <small>CALLER STATE</small>
+          <strong>上层调用函数</strong>
+          <span>组装参数结构与运行时上下文指针</span>
+        </div>
+
+        <div class="pr-arch-arrow" aria-hidden="true"><span>→</span><small>JUMP</small></div>
+
+        <div class="sm-break-box wall">
+          <small>DYNAMIC BARRIER · 典型断链点</small>
+          <strong>函数指针跳转 / 系统调用（Syscall）</strong>
+          <span>目标地址在运行时由指针或内核态分派决定，静态控制流图在此断裂或状态爆炸</span>
+        </div>
+
+        <div class="pr-arch-arrow" aria-hidden="true"><span>⇢</span><small>GAP</small></div>
+
+        <div class="sm-break-box">
+          <small>UNCOVERED TARGET</small>
+          <strong>Fuzzing 未覆盖的潜在漏洞点</strong>
+          <span>静态分析算不出前置语义条件，正向随机变异又撞不过去</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="pr-strip reasoning">
+      <strong>核心矛盾：</strong>一旦状态转移跨越<strong>函数指针或系统调用</strong>，纯静态检查就失去了连续路径；要想从目标点往回推，必须引入能读懂动态调用意图的<strong>语义层推理</strong>。
+    </p>
+  </div>
+
+</section><section class="slide" data-title="拜读老师论文的理解（三）｜大模型动态语义回推与防幻觉闭环" data-section="12 / PAPER REFLECTION">
+
+  <div class="slide-body pr-layout" data-audit-bound>
+    <header class="title-row">
+      <div>
+        <p class="eyebrow reasoning-text">PAPER REFLECTION · 03 / LLM BACKWARD &amp; VERIFICATION</p>
+        <h2>大模型<span class="accent-reasoning">动态语义往回走</span>：双角色解耦 + 执行验证防幻觉</h2>
+      </div>
+      <p class="title-note">动态语义逆向 → 找洞/编答案解耦<br>→ 真实状态机验证拦截幻觉</p>
+    </header>
+
+    <div class="pr-content">
+      <div class="sm-loop-grid">
+        <section class="pr-panel panel-reasoning">
+          <div>
+            <div class="pr-panel-kicker">STEP 01 &amp; 02 · SEMANTIC BACKWARD + ROLE DECOUPLING</div>
+            <h3>语义层动态“往回走”与双模块复杂度解耦</h3>
+            <p class="pr-panel-lead">针对 Fuzzing 未覆盖点与函数指针/系统调用跳转，利用大模型的<strong>语义理解</strong>做动态逆向转换，并将任务解耦为两个专职模块：</p>
+          </div>
+
+          <div class="sm-roles-pair">
+            <div class="sm-role-card">
+              <small>AGENT A · VULN / PATH FINDER</small>
+              <strong>负责“找漏洞”</strong>
+              <p>理解动态调用链与系统调用语义，从疑似脆弱点<strong>沿状态机往回推</strong>，提炼到达该点的语义前置条件。</p>
+            </div>
+            <div class="sm-role-card synth">
+              <small>AGENT B · INPUT SYNTHESIZER</small>
+              <strong>负责“编答案”</strong>
+              <p>接收逆向出的路径约束，定向构造或变异出高概率触发该未覆盖分支的<strong>具体测试输入 / 种子</strong>。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="pr-panel">
+          <div>
+            <div class="pr-panel-kicker">STEP 03 · DETERMINISTIC GROUNDING GATE</div>
+            <h3>真实运行验证：把大模型幻觉关进确定性笼子</h3>
+            <p class="pr-panel-lead">语义逆向不是形式化证明，模型“往回推”和“编答案”难免夹杂路径幻觉，必须靠真实状态机执行闭环兜底：</p>
+          </div>
+
+          <div class="sm-verify-steps">
+            <div class="sm-vstep">
+              <b>EXECUTE</b>
+              <span>将“编出的答案”喂回编译后的真实程序 / Fuzzer 跑动态轨迹。</span>
+            </div>
+            <div class="sm-vstep">
+              <b>GROUNDED ✓</b>
+              <span>真实命中未覆盖目标分支或触发 Sanitizer 崩溃 → 确认为有效漏洞路径并沉淀。</span>
+            </div>
+            <div class="sm-vstep reject">
+              <b>HALLUCINATED ✗</b>
+              <span>实际状态转移在中途偏离预期 → 判定为语义幻觉，采集真实偏离点反馈重推。</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <p class="pr-strip evidence">
+      <strong>完整技术路线：</strong><code>编译后状态机</code> → <code>静态方法遇动态调用受阻</code> → <code>LLM 语义逆向往回走（找漏洞 × 编答案解耦）</code> → <code>真实执行验证过滤幻觉</code>。
+    </p>
+  </div>
+
+</section><section class="slide" data-title="拜读老师论文的延伸追问｜能否在编译与测试期前置植入语义注释？" data-section="12 / PAPER REFLECTION">
+
+  <div class="slide-body pr-layout" data-audit-bound>
+    <header class="title-row">
+      <div>
+        <p class="eyebrow observer-text">PAPER REFLECTION · 04 / EXTENDED QUESTION</p>
+        <h2>延伸追问：能否在<span class="accent-observer">编译与测试期</span>直接植入语义注释？</h2>
+      </div>
+      <p class="title-note">既然最终仍要靠语义导向，<br>能否跳过“编译擦除后再事后逆向”？</p>
+    </header>
+
+    <div class="pr-content">
+      <div class="sm-compare-lanes">
+        <section class="sm-lane">
+          <div class="sm-lane-head">
+            <strong>事后逆向路线（编译完成后再回头猜语义）</strong>
+            <span>POST-HOC SEMANTIC REVERSE</span>
+          </div>
+          <div class="sm-lane-steps">
+            <div class="sm-step-pill">源码具备完整语义</div>
+            <i>→</i>
+            <div class="sm-step-pill pain">编译成二进制<br><b>高层语义被擦除</b></div>
+            <i>→</i>
+            <div class="sm-step-pill pain">Fuzzing 卡壳后<br><b>反编译 / LLM 逆向猜语义</b></div>
+            <i>→</i>
+            <div class="sm-step-pill">构造输入再反复验证</div>
+          </div>
+        </section>
+
+        <section class="sm-lane proposed">
+          <div class="sm-lane-head">
+            <strong>我的直觉设想：编译 / 软件测试期前置植入语义注释（Compile-Time Semantic Tagging）</strong>
+            <span>PROPOSED SHIFT-LEFT IDEA</span>
+          </div>
+          <div class="sm-lane-steps">
+            <div class="sm-step-pill">测试构建期<br>掌握源码与编译链</div>
+            <i>→</i>
+            <div class="sm-step-pill gain">编译时直接为分支/指针/Syscall<br>写入结构化语义注释表</div>
+            <i>→</i>
+            <div class="sm-step-pill gain">测试运行时实时吐出<br>当前卡住点的原生语义</div>
+            <i>→</i>
+            <div class="sm-step-pill">跳过反编译逆向<br>LLM 直接按注释编答案</div>
+          </div>
+        </section>
+      </div>
+
+      <div class="pr-dual-goals">
+        <div><span>MOTIVATION</span><strong>为什么这么想：</strong>内部软件测试阶段本来就还没发布结束、握有编译权，没必要等语义丢光了再花大代价反编译猜一遍。</div>
+        <div><span>ASK ADVISOR</span><strong>想向老师请教：</strong>这种“编译期语义插桩 + 运行时语义导向 Fuzzing”是否可行？主要受限于闭源二进制场景，还是插桩开销与优化干扰？</div>
+      </div>
+    </div>
+
+    <p class="pr-strip">
+      <strong>小结：</strong>从学习老师论文的<strong>“状态机动态语义回推 + 执行防幻觉”</strong>出发，很想听听您对<strong>“把语义标注左移到编译/测试期”</strong>这一外行直觉的批评指正。
     </p>
   </div>
 

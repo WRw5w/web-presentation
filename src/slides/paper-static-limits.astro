@@ -1,0 +1,60 @@
+---
+import Slide from '@/components/Slide.astro';
+import '@/components/post-reading.css';
+const { initial } = Astro.props;
+---
+
+<Slide title="拜读老师论文的理解（二）｜传统静态分析的语义逆向瓶颈" section="12 / PAPER REFLECTION" initial={initial}>
+  <div class="slide-body pr-layout" data-audit-bound>
+    <header class="title-row">
+      <div>
+        <p class="eyebrow observer-text">PAPER REFLECTION · 02 / STATIC ANALYSIS LIMITS</p>
+        <h2>为什么传统静态方法很难做<span class="accent-observer">跨动态调用的语义逆向</span>？</h2>
+      </div>
+      <p class="title-note">状态机 → 静态困难：<br>指针跳转与系统调用打断静态控制流</p>
+    </header>
+
+    <div class="pr-content">
+      <div class="pr-axes">
+        <article class="pr-axis-card">
+          <div class="pr-axis-head"><span>PRE-LLM PARADIGM · 大模型之前的常规手段</span><b>静态检查</b></div>
+          <h3>近似“强化版类型检查”与静态图推导</h3>
+          <p>大模型出现前，辅助分析更多依赖<strong>静态规则检查、类型/数据流约束与符号推导</strong>，擅长捕捉语法和局部确定性缺陷。</p>
+        </article>
+        <article class="pr-axis-card axis-context">
+          <div class="pr-axis-head"><span>FUNDAMENTAL WALL · 静态方法的硬瓶颈</span><b>动态断链</b></div>
+          <h3>缺乏运行时语义，难以逆向还原动态意图</h3>
+          <p>面对 Fuzzing 未覆盖的深层函数调用，静态方法很难从编译产物<strong>在语义层逆向回答“究竟什么业务输入能走到这里”</strong>。</p>
+        </article>
+      </div>
+
+      <div class="sm-break-flow" aria-label="间接指针与系统调用导致的静态断链示意">
+        <div class="sm-break-box">
+          <small>CALLER STATE</small>
+          <strong>上层调用函数</strong>
+          <span>组装参数结构与运行时上下文指针</span>
+        </div>
+
+        <div class="pr-arch-arrow" aria-hidden="true"><span>→</span><small>JUMP</small></div>
+
+        <div class="sm-break-box wall">
+          <small>DYNAMIC BARRIER · 典型断链点</small>
+          <strong>函数指针跳转 / 系统调用（Syscall）</strong>
+          <span>目标地址在运行时由指针或内核态分派决定，静态控制流图在此断裂或状态爆炸</span>
+        </div>
+
+        <div class="pr-arch-arrow" aria-hidden="true"><span>⇢</span><small>GAP</small></div>
+
+        <div class="sm-break-box">
+          <small>UNCOVERED TARGET</small>
+          <strong>Fuzzing 未覆盖的潜在漏洞点</strong>
+          <span>静态分析算不出前置语义条件，正向随机变异又撞不过去</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="pr-strip reasoning">
+      <strong>核心矛盾：</strong>一旦状态转移跨越<strong>函数指针或系统调用</strong>，纯静态检查就失去了连续路径；要想从目标点往回推，必须引入能读懂动态调用意图的<strong>语义层推理</strong>。
+    </p>
+  </div>
+</Slide>
