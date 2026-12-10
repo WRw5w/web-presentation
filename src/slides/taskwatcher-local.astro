@@ -1,0 +1,33 @@
+---
+import WatcherSlide from '@/components/WatcherSlide.astro';
+const { initial } = Astro.props;
+---
+
+<WatcherSlide title="TaskWatcher｜本地进程监控" eyebrow="IMPLEMENTATION · TASK WATCHER" note="本地 MCP 服务 · my_auto_aic / aic_new" initial={initial}>
+  <Fragment slot="heading">本地 TaskWatcher <span class="accent-observer">在后台定时检查</span></Fragment>
+
+  <ol class="watcher-flow" aria-label="本地 watcher 的执行顺序">
+    <li><strong>登记监控</strong><p><code>watch_pid</code> 或 <code>watch_log</code></p></li>
+    <li><strong>后台按间隔检查</strong><p>默认 30 分钟，可按任务配置</p></li>
+    <li><strong>发现退出或日志标记</strong><p>记录退出码或未知状态</p></li>
+    <li><strong>通知 MCP 宿主</strong><p><code>notifications/message</code></p></li>
+  </ol>
+
+  <div class="watcher-details">
+    <article>
+      <h3>PID 监控</h3>
+      <p><code>aic_new</code> 同时核对 PID 和进程创建标识。PID 被复用或退出码不可知时，结果按未知状态处理。</p>
+    </article>
+    <article>
+      <h3>日志监控</h3>
+      <p>从登记时的文件末尾读取新增内容。发现形如 <code>exit_code=0</code> 的字样时，<code>aic_new</code> 把它标为待核实信号。</p>
+    </article>
+  </div>
+
+  <p class="watcher-strip"><strong>调用方可以继续工作。</strong> 监控登记保存在 MCP 服务内存中。<code>aic_new</code> 支持状态查询、取消和重复登记去重。</p>
+
+  <Fragment slot="sources">
+    <a href="https://github.com/WRw5w/my_auto_aic/blob/3d70481601920c9b90440d06af4169224bcdf053/mak/mcp/task_watcher.py#L178-L286" target="_blank" rel="noopener noreferrer">my_auto_aic 本地 watcher ↗</a>
+    <a href="https://github.com/WRw5w/aic_new/blob/fdb42ee9add3c06650bcdf4c256df32a63b1f5d0/leaderboard_control/mak/mcp/task_watcher.py#L190-L359" target="_blank" rel="noopener noreferrer">aic_new 本地 watcher ↗</a>
+  </Fragment>
+</WatcherSlide>

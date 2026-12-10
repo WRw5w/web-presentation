@@ -1,0 +1,72 @@
+---
+import Slide from '@/components/Slide.astro';
+import '@/components/post-reading.css';
+const { initial } = Astro.props;
+---
+
+<Slide title="方向一｜软件工程方法解耦项目复杂度" section="11 / FURTHER READING" initial={initial}>
+  <div class="slide-body pr-layout" data-audit-bound>
+    <header class="title-row">
+      <div>
+        <p class="eyebrow observer-text">FURTHER READING · 02 / COMPLEXITY &amp; QUALITY</p>
+        <h2>方向一：用软件工程方法<span class="accent-observer">解耦复杂度</span>与控制质量</h2>
+      </div>
+      <p class="title-note">软协议拆解规范；<br>硬门控与子进程隔离防偷懒</p>
+    </header>
+
+    <div class="pr-content">
+      <div class="pr-two-col">
+        <section class="pr-panel">
+          <div>
+            <div class="pr-panel-kicker">MECHANISM A · SOFT MCP + HARD GATES</div>
+            <h3>规范拆解与防偷懒硬门控</h3>
+            <p class="pr-panel-lead">用 <code>Skill / MCP</code> 把庞杂规范拆成模块化契约；但模型在长任务与英文语境下仍会偷懒或产生幻觉，关键不变量必须靠硬门控强制锁死。</p>
+          </div>
+
+          <div class="pr-gate-case">
+            <div class="pr-gate-case-title">
+              <strong>案例启发：DeepSeek Harness 双语文档哈希门控</strong>
+              <span>HASH GATE</span>
+            </div>
+            <div class="pr-hash-flow" aria-label="双语哈希门控流程">
+              <div class="pr-hash-node">中文文档<br><code>hash(zh)</code></div>
+              <i>→</i>
+              <div class="pr-hash-node gate">Hash 变更比对<br>单侧改动即拦截</div>
+              <i>→</i>
+              <div class="pr-hash-node">英文文档<br><code>hash(en)</code></div>
+            </div>
+            <p>同时维护中英双版文档时，一旦检测到任一侧 Hash 改变而另一侧未更新，门控强制触发另一侧同步改写，从机制上消除漏改与偷懒。</p>
+          </div>
+        </section>
+
+        <section class="pr-panel panel-reasoning">
+          <div>
+            <div class="pr-panel-kicker">MECHANISM B · MULTI-ROLE SUBPROCESS HARNESS</div>
+            <h3>三角色进程级解绑（金融项目 Harness 实践）</h3>
+            <p class="pr-panel-lead">将单体 Agent 解绑为三个职责隔离的角色，各自派生独立子进程完成具体执行与交叉核验：</p>
+          </div>
+
+          <div class="pr-role-tree">
+            <div class="pr-role-item">
+              <div class="pr-role-badge"><small>ROLE 01 · ARCHITECT</small><strong>总设计师</strong></div>
+              <div class="pr-role-desc">负责顶层架构拆解、接口边界定义与验收契约，<b>不被底层实现细节污染上下文</b>。</div>
+            </div>
+            <div class="pr-role-item">
+              <div class="pr-role-badge"><small>ROLE 02 · WORKER</small><strong>执行者 + 子进程</strong></div>
+              <div class="pr-role-desc">按模块派发<b>独立工作子进程</b>并行编码或跑实验，单个子任务上下文干净可控。</div>
+            </div>
+            <div class="pr-role-item">
+              <div class="pr-role-badge"><small>ROLE 03 · REVIEWER</small><strong>审阅者 + 子进程</strong></div>
+              <div class="pr-role-desc">派发<b>独立审阅子进程</b>结合自定义硬门控做对抗式核验，通过后才允许合入主干。</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="pr-dual-goals">
+        <div><span>GOAL 01</span><strong>控制总工程复杂度：</strong>靠 <code>Skill / MCP</code> 拆解规范 + 子进程隔离，避免单体上下文膨胀失控。</div>
+        <div><span>GOAL 02</span><strong>控制项目交付质量：</strong>常规规范交由软协议引导，刚性底线交由独立审阅子进程与硬门控兜底。</div>
+      </div>
+    </div>
+  </div>
+</Slide>

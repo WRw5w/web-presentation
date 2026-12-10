@@ -38,4 +38,12 @@ export const slideOrder = [
   'gpu-budget',
   'acknowledgement',
   'follow-up',
+  'taskwatcher-local',
+  'taskwatcher-remote',
+  'taskwatcher-wake',
+  'taskwatcher-evidence',
+  'post-reading-architecture',
+  'post-reading-complexity',
+  'post-reading-memory',
+  'post-reading-questions',
 ];

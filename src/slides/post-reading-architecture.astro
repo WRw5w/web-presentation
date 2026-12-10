@@ -1,0 +1,93 @@
+---
+import Slide from '@/components/Slide.astro';
+import '@/components/post-reading.css';
+const { initial } = Astro.props;
+---
+
+<Slide title="论文阅读延伸｜Auto-Research 新架构构想" section="11 / FURTHER READING" initial={initial}>
+  <div class="slide-body pr-layout" data-audit-bound>
+    <header class="title-row">
+      <div>
+        <p class="eyebrow observer-text">FURTHER READING · 01 / ARCHITECTURE</p>
+        <h2>近期论文与课程启发：<span class="accent-observer">Auto-Research</span> 架构重构</h2>
+      </div>
+      <p class="title-note">两条改进主线：<br>软件工程控复杂度，文件系统控上下文</p>
+    </header>
+
+    <div class="pr-content">
+      <div class="pr-axes">
+        <article class="pr-axis-card">
+          <div class="pr-axis-head"><span>DIRECTION 01 · PROJECT COMPLEXITY</span><b>软件工程方法</b></div>
+          <h3>用模块化协议与确定性门控治理系统复杂度</h3>
+          <p>通过 <code>Skill / MCP</code> 拆解长链路科研规范，再叠加自定义硬门控与多角色子进程解耦，约束模型偷懒与幻觉。</p>
+        </article>
+        <article class="pr-axis-card axis-context">
+          <div class="pr-axis-head"><span>DIRECTION 02 · MODEL CONTEXT</span><b>文件系统持久化</b></div>
+          <h3>用双语文献双库与长期记忆突破上下文窗口</h3>
+          <p>不把跨论文推理赌在单次长窗口上，而是将原文、译文与提取出的知识结构持久化到文件系统，按需检索与演进。</p>
+        </article>
+      </div>
+
+      <div class="pr-arch-pipeline" aria-label="Auto-Research 三层核心架构">
+        <section class="pr-stage">
+          <div>
+            <div class="pr-stage-tag">LAYER 01 · BILINGUAL CORPUS</div>
+            <h4>双轨文献知识底座</h4>
+          </div>
+          <div class="pr-subboxes">
+            <div class="pr-subbox">
+              <strong>英文原文库（Source Repo）</strong>
+              <span>保留原始公式、术语定义、实验表格与代码锚点，杜绝二次转述失真。</span>
+            </div>
+            <div class="pr-subbox">
+              <strong>中文译文库（Translated Repo）</strong>
+              <span>支撑高吞吐精读与快速横向比对，与原文库建立双向映射与同步校验。</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="pr-arch-arrow" aria-hidden="true"><span>⇄</span><small>SYNC</small></div>
+
+        <section class="pr-stage">
+          <div>
+            <div class="pr-stage-tag">LAYER 02 · HYBRID HARNESS</div>
+            <h4>硬门控 × 软协议协同</h4>
+          </div>
+          <div class="pr-subboxes">
+            <div class="pr-subbox soft-mcp">
+              <strong>软约束 · <code>Skill / MCP</code> 规范层</strong>
+              <span>将文献调研、实验设计与审阅拆解为按需挂载的软工具与行动指南。</span>
+            </div>
+            <div class="pr-subbox hard-gate">
+              <strong>硬门控 · Deterministic Gates</strong>
+              <span>针对关键状态转换与双库一致性做代码级强制检查，不过门控不放行。</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="pr-arch-arrow" aria-hidden="true"><span>→</span><small>COMMIT</small></div>
+
+        <section class="pr-stage">
+          <div>
+            <div class="pr-stage-tag">LAYER 03 · PERSISTENT MEMORY</div>
+            <h4>文件系统长期记忆模块</h4>
+          </div>
+          <div class="pr-subboxes">
+            <div class="pr-subbox long-mem">
+              <strong>跨会话知识沉淀</strong>
+              <span>把阅读所得的概念脉络、方法演进与失败实验沉淀为结构化本地文件。</span>
+            </div>
+            <div class="pr-subbox long-mem">
+              <strong>按密度自适应组织</strong>
+              <span>低密度对话流采用目录树归档；高密度论文群采用持久化实体关系图压缩。</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <p class="pr-strip">
+      <strong>核心思路：</strong>单靠 Prompt 很难撑起长周期 How-to-Research Agent；需要<strong>“双语文献库 + 软 MCP 拆解 + 硬门控兜底 + 文件系统长期记忆”</strong>构成工程闭环。
+    </p>
+  </div>
+</Slide>

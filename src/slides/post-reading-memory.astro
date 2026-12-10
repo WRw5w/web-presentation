@@ -1,0 +1,67 @@
+---
+import Slide from '@/components/Slide.astro';
+import '@/components/post-reading.css';
+const { initial } = Astro.props;
+---
+
+<Slide title="方向二｜记忆系统的本质是数据结构" section="11 / FURTHER READING" initial={initial}>
+  <div class="slide-body pr-layout" data-audit-bound>
+    <header class="title-row">
+      <div>
+        <p class="eyebrow observer-text">FURTHER READING · 03 / MEMORY AS STRUCTURE</p>
+        <h2>方向二：记忆系统的本质，是<span class="accent-observer">匹配信息密度的数据结构</span></h2>
+      </div>
+      <p class="title-note">从个人聊天归档到海量论文：<br>由目录树走向持久化实体图</p>
+    </header>
+
+    <div class="pr-content">
+      <div class="pr-mem-grid">
+        <article class="pr-mem-card">
+          <div>
+            <div class="pr-mem-meta"><span>LOW-DENSITY STREAM · 个人项目实践</span><b>树形文件系统</b></div>
+            <h3>聊天记录整理：目录树 + 正向单遍扫描</h3>
+            <p>个人日常聊天记录总量相对较小、时序线性、单条信息密度有限，不需要重型图谱也能高效持久化。</p>
+
+            <div class="pr-struct-box">
+              <pre class="pr-tree-lines">memory_fs/
+├── contacts/         <em># 按联系人 / 会话分层</em>
+│   └── topic_tree/   <em># 事件与偏好树形归档</em>
+└── timeline_pass.md  <em># 单次前向遍历顺序写入</em></pre>
+            </div>
+          </div>
+
+          <div class="pr-mem-foot">
+            <strong>处理范式：</strong>类文件系统的<strong>树形结构（Tree）</strong>，一次正向跑通（Forward Pass）即可完成提取与归档。
+          </div>
+        </article>
+
+        <article class="pr-mem-card graph-card">
+          <div>
+            <div class="pr-mem-meta"><span>HIGH-DENSITY LITERATURE · 近期论文启发</span><b>持久化图 + 文件树</b></div>
+            <h3>学术论文库：实体关系图 → 树状文件系统压缩</h3>
+            <p>论文信息体量大、跨文献概念与方法演化高度交织，单次前向扫描会丢失结构；需先建<strong>持久化图结构</strong>再映射落盘：</p>
+
+            <div class="pr-struct-box">
+              <div class="pr-entity-graph" aria-label="论文知识图谱三类核心实体">
+                <div class="pr-entity"><small>ENTITY 01</small><strong>论文 Paper</strong></div>
+                <div class="pr-entity"><small>ENTITY 02</small><strong>概念 Concept</strong></div>
+                <div class="pr-entity"><small>ENTITY 03</small><strong>方法与指标 Method</strong></div>
+              </div>
+              <div class="pr-graph-proj">
+                以图节点连接跨论文的<strong>“提出 / 改进 / 依赖 / 对比”</strong>关系，再投影为层级树状文件系统目录，实现对大规模文献知识的高保真结构化压缩。
+              </div>
+            </div>
+          </div>
+
+          <div class="pr-mem-foot">
+            <strong>处理范式：</strong><strong>实体图关联（Graph）+ 树状文件系统落盘（FS Tree）</strong>，让模型按路径增量寻址而非硬塞全文。
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <p class="pr-strip evidence">
+      <strong>结构选型结论：</strong>上下文持久化的关键不是盲目堆砌检索库，而是为不同密度的数据设计对应的<strong>文件系统数据结构（Tree vs. Persistent Entity Graph）</strong>。
+    </p>
+  </div>
+</Slide>

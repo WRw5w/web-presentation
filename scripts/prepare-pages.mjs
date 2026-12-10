@@ -20,7 +20,8 @@ const index = await readFile(new URL('index.html', source), 'utf8');
 await writeFile(new URL('index.html', target), index.replace(/^[\t ]+$/gm, ''), 'utf8');
 await copyFile(new URL('../dist/.nojekyll', import.meta.url), new URL('../.nojekyll', import.meta.url));
 
-const currentNames = new Set(sourceFiles.map(({ name }) => name));
+const preservedLegacyAssets = new Set(['index.Qv6h_3Sy.css']);
+const currentNames = new Set([...sourceFiles.map(({ name }) => name), ...preservedLegacyAssets]);
 const previousFiles = await readdir(targetAssets, { withFileTypes: true });
 for (const entry of previousFiles) {
   if (entry.isFile() && !currentNames.has(entry.name)) {

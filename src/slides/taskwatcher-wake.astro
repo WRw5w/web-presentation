@@ -1,0 +1,33 @@
+---
+import WatcherSlide from '@/components/WatcherSlide.astro';
+const { initial } = Astro.props;
+---
+
+<WatcherSlide title="TaskWatcher｜Codex 会话唤醒" eyebrow="IMPLEMENTATION · WAKE BOUNDARY" note="进程状态与会话状态使用各自的回执" initial={initial}>
+  <Fragment slot="heading">由独立调度器启动 <span class="accent-reasoning">Codex 新一轮</span></Fragment>
+
+  <section class="watcher-lane">
+    <h3>仓库中的监控路径</h3>
+    <ol class="watcher-flow">
+      <li><strong>进程退出或日志出现标记</strong></li>
+      <li><strong>本地 watcher 检查到变化</strong></li>
+      <li><strong>MCP 宿主收到通知</strong></li>
+    </ol>
+  </section>
+
+  <section class="watcher-lane" data-proposed>
+    <h3>已做退出回执探针，续跑链路待联调</h3>
+    <ol class="watcher-flow">
+      <li><strong>监听进程退出</strong><p>独立监听器等待退出事件</p></li>
+      <li><strong>写入持久回执</strong><p>记录任务标识与退出结果</p></li>
+      <li><strong>恢复目标会话</strong><p><code>thread/resume</code></p></li>
+      <li><strong>发起新一轮</strong><p><code>turn/start</code></p></li>
+    </ol>
+  </section>
+
+  <p class="watcher-strip"><strong>Heartbeat 用来按时复查。</strong> 新一轮的执行结果由 <code>turn/completed</code> 和最终状态核对。</p>
+
+  <Fragment slot="sources">
+    <a href="https://github.com/WRw5w/aic_new/blob/fdb42ee9add3c06650bcdf4c256df32a63b1f5d0/agent_memories/codex/rollout_summaries/2026-07-12T01-10-27-wcsZ-codex_event_driven_wake_bridge_vs_task_watcher.md#L61-L132" target="_blank" rel="noopener noreferrer">退出监听与唤醒实验记录 ↗</a>
+  </Fragment>
+</WatcherSlide>

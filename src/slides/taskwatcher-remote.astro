@@ -1,0 +1,33 @@
+---
+import WatcherSlide from '@/components/WatcherSlide.astro';
+const { initial } = Astro.props;
+---
+
+<WatcherSlide title="TaskWatcher｜远程训练回执" eyebrow="IMPLEMENTATION · REMOTE TRAINING" note="远程训练控制面 · my_auto_aic" initial={initial}>
+  <Fragment slot="heading">远程训练由<span class="accent-observer">独立 worker</span>监控</Fragment>
+
+  <ol class="watcher-flow" aria-label="远程 watcher 的执行顺序">
+    <li><strong>登记训练任务</strong><p><code>watch_job(job_id)</code></p></li>
+    <li><strong>启动独立 worker</strong><p>Windows 下尝试脱离调用方的 Job Object</p></li>
+    <li><strong>查询训练状态</strong><p>可等到预计结束时刻再首次查询</p></li>
+    <li><strong>保存并读取回执</strong><p><code>watcher.json</code> · <code>watchers_status</code></p></li>
+  </ol>
+
+  <div class="watcher-details">
+    <article>
+      <h3>训练进入终态</h3>
+      <p>worker 记录已观察到的任务状态、检查时间和错误码。判断训练是否成功还要看训练自己的终态。</p>
+    </article>
+    <article>
+      <h3>监控 worker 掉线</h3>
+      <p>回执仍写着 <code>watching</code> 时，状态查询会核对 worker 是否存活。确认退出后报告 <code>watcher_lost</code>。</p>
+    </article>
+  </div>
+
+  <p class="watcher-strip"><strong>回执可跨调用读取。</strong> 同一任务复用仍在运行的 watcher。监控结束后，产物收集由控制面另行执行。</p>
+
+  <Fragment slot="sources">
+    <a href="https://github.com/WRw5w/my_auto_aic/blob/3d70481601920c9b90440d06af4169224bcdf053/mak/remote/watch_service.py#L62-L225" target="_blank" rel="noopener noreferrer">WatchService ↗</a>
+    <a href="https://github.com/WRw5w/my_auto_aic/blob/3d70481601920c9b90440d06af4169224bcdf053/mak/remote/watch_worker.py#L44-L171" target="_blank" rel="noopener noreferrer">WatchWorker ↗</a>
+  </Fragment>
+</WatcherSlide>

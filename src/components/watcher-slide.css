@@ -1,0 +1,137 @@
+.watcher-layout {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 26px;
+}
+
+.watcher-layout .title-note {
+  max-width: 265px;
+}
+
+.watcher-content {
+  display: grid;
+  align-content: center;
+  gap: 24px;
+  min-height: 0;
+}
+
+.watcher-layout code {
+  font-family: var(--mono);
+  font-size: .9em;
+}
+
+.watcher-flow {
+  display: flex;
+  gap: 34px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.watcher-flow li {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding: 20px 18px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--observer);
+  background: var(--surface);
+}
+
+.watcher-flow li + li::before {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 5px);
+  transform: translateY(-50%);
+  color: var(--observer);
+  content: '→';
+  font: 24px/1 var(--mono);
+}
+
+.watcher-flow strong,
+.watcher-details h3 {
+  display: block;
+  color: var(--text);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.34;
+}
+
+.watcher-flow p,
+.watcher-details p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 21px;
+  line-height: 1.48;
+}
+
+.watcher-details {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  margin: 0;
+  border-block: 1px solid var(--line);
+}
+
+.watcher-details > article {
+  padding: 20px 24px;
+}
+
+.watcher-details > article + article {
+  border-left: 1px solid var(--line);
+}
+
+.watcher-details > article:nth-child(odd) {
+  background: var(--surface-soft);
+}
+
+.watcher-strip {
+  padding: 15px 22px;
+  border-left: 4px solid var(--evidence);
+  background: var(--surface-soft);
+  font-size: 22px;
+  line-height: 1.5;
+}
+
+.watcher-strip strong {
+  color: var(--evidence);
+}
+
+.watcher-lane h3 {
+  margin: 0 0 10px;
+  color: var(--observer);
+  font-size: 23px;
+}
+
+.watcher-lane[data-proposed] h3 {
+  color: var(--reasoning);
+}
+
+.watcher-lane[data-proposed] .watcher-flow li {
+  border-top-color: var(--reasoning);
+}
+
+.watcher-lane[data-proposed] .watcher-flow li + li::before {
+  color: var(--reasoning);
+}
+
+.watcher-metrics strong {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--evidence);
+  font: 52px/1 var(--mono);
+}
+
+.watcher-sources {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.watcher-sources a {
+  color: var(--observer);
+  font-size: 17px;
+}

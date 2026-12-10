@@ -313,7 +313,7 @@ p,
   left: 150px;
   right: 150px;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
 }
 
 .institution-details div {

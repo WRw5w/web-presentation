@@ -1,0 +1,41 @@
+---
+import WatcherSlide from '@/components/WatcherSlide.astro';
+const { initial } = Astro.props;
+---
+
+<WatcherSlide title="TaskWatcher｜测试与验收" eyebrow="EVIDENCE · REGRESSION TESTS" note="两个仓库的 watcher 相关测试" initial={initial}>
+  <Fragment slot="heading"><span class="accent-evidence">29 项测试通过</span>，覆盖三个监控模块</Fragment>
+
+  <div class="watcher-details watcher-metrics">
+    <article>
+      <strong>3</strong>
+      <h3>my_auto_aic · 本地</h3>
+      <p>监控接口、默认间隔和未知退出码处理。</p>
+    </article>
+    <article>
+      <strong>14</strong>
+      <h3>aic_new · 本地</h3>
+      <p>新增日志检测、去重与取消、日志标记的证据边界。</p>
+    </article>
+    <article>
+      <strong>12</strong>
+      <h3>my_auto_aic · 远程</h3>
+      <p>预计结束时刻、worker 丢失、回执更新和 Windows 进程隔离。</p>
+    </article>
+  </div>
+
+  <section class="watcher-lane" data-proposed>
+    <h3>自动续跑的验收条件</h3>
+    <ol class="watcher-flow">
+      <li><strong>任务退出回执</strong><p>记录任务 ID 和退出结果</p></li>
+      <li><strong>目标会话收到新一轮</strong><p>核对会话 ID 和 Turn ID</p></li>
+      <li><strong>读取该轮最终状态</strong><p>核对同一个 Turn ID 的回执</p></li>
+    </ol>
+  </section>
+
+  <Fragment slot="sources">
+    <a href="https://github.com/WRw5w/my_auto_aic/blob/3d70481601920c9b90440d06af4169224bcdf053/tests/test_mcp_task_watcher.py" target="_blank" rel="noopener noreferrer">my_auto_aic 本地测试 ↗</a>
+    <a href="https://github.com/WRw5w/aic_new/blob/fdb42ee9add3c06650bcdf4c256df32a63b1f5d0/leaderboard_control/tests/test_mcp_task_watcher.py" target="_blank" rel="noopener noreferrer">aic_new 本地测试 ↗</a>
+    <a href="https://github.com/WRw5w/my_auto_aic/blob/3d70481601920c9b90440d06af4169224bcdf053/tests/test_remote_watch_service.py" target="_blank" rel="noopener noreferrer">远程 watcher 测试 ↗</a>
+  </Fragment>
+</WatcherSlide>

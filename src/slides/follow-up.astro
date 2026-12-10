@@ -23,7 +23,11 @@ const { initial } = Astro.props;
         <dd><strong>看板 Worker 已合并</strong><p>已实现解锁和崩溃后重启。</p></dd>
       </div>
     </dl>
-    <a class="follow-up-source" href="https://developers.openai.com/siwc/token-sharing-open-source/codex-app-server" target="_blank" rel="noopener noreferrer">Codex App Server 接口文档 ↗</a>
+    <footer class="follow-up-source">
+      <a href="?slide=39">TaskWatcher 实现与验证 ↗</a>
+      <a href="?slide=43">近期论文阅读与新架构思考 ↗</a>
+      <a href="https://developers.openai.com/siwc/token-sharing-open-source/codex-app-server" target="_blank" rel="noopener noreferrer">Codex App Server 接口文档 ↗</a>
+    </footer>
   </div>
 </Slide>
 
@@ -79,6 +83,8 @@ const { initial } = Astro.props;
 
   .follow-up-source {
     align-self: flex-end;
+    display: flex;
+    gap: 24px;
     margin-top: 20px;
     color: var(--observer);
     font-size: 17px;

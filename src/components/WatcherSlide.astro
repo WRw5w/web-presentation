@@ -1,0 +1,31 @@
+---
+import Slide from './Slide.astro';
+import './watcher-slide.css';
+
+interface Props {
+  title: string;
+  eyebrow: string;
+  note: string;
+  initial?: boolean;
+}
+
+const { title, eyebrow, note, initial } = Astro.props;
+---
+
+<Slide title={title} section="10 / FOLLOW-UP" initial={initial}>
+  <div class="slide-body watcher-layout" data-audit-bound>
+    <header class="title-row">
+      <div>
+        <p class="eyebrow observer-text">{eyebrow}</p>
+        <h2><slot name="heading" /></h2>
+      </div>
+      <p class="title-note">{note}</p>
+    </header>
+    <div class="watcher-content">
+      <slot />
+    </div>
+    <footer class="watcher-sources">
+      <slot name="sources" />
+    </footer>
+  </div>
+</Slide>

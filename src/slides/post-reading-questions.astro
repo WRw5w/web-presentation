@@ -1,0 +1,64 @@
+---
+import Slide from '@/components/Slide.astro';
+import '@/components/post-reading.css';
+const { initial } = Astro.props;
+---
+
+<Slide title="现实瓶颈与请教｜评测算力困境与科研方向" section="11 / DISCUSSION & MENTORSHIP" initial={initial}>
+  <div class="slide-body pr-layout" data-audit-bound>
+    <header class="title-row">
+      <div>
+        <p class="eyebrow reasoning-text">FURTHER READING · 04 / BOTTLENECKS &amp; MENTORSHIP</p>
+        <h2>当前单人探索的<span class="accent-reasoning">现实瓶颈</span>，以及希望请教的问题</h2>
+      </div>
+      <p class="title-note">独自闭门摸索容易迷茫，<br>非常渴望老师的指点与把关</p>
+    </header>
+
+    <div class="pr-content">
+      <div class="pr-bottlenecks">
+        <article class="pr-bneck-card">
+          <span>BOTTLENECK 01 · SOLO EXPLORATION</span>
+          <h3>校内同向资源有限，单人独资探索易迷茫</h3>
+          <p>目前所在学校相关方向的算力支持与讨论氛围较弱，基本靠我一个人自费读论文、搭原型。缺少同行讨论和老师把关时，很难判断<strong>“工程上跑通的想法”</strong>如何提炼成<strong>“有学术价值的科学问题”</strong>。</p>
+        </article>
+
+        <article class="pr-bneck-card compute">
+          <span>BOTTLENECK 02 · BENCHMARK &amp; OUTPUT DILEMMA</span>
+          <h3>Benchmark 算力门槛与成果产出路径的两难</h3>
+          <ul>
+            <li><b>端到端重榜单跑不动：</b>近期看了 <em>Fantastic ML Benchmark</em>、<em>MLE-bench</em> 等评测，跑通完整对比动辄需要极高 GPU 卡时，个人独资算力很难负担多轮消融；</li>
+            <li><b>暑期评测集需训练闭环：</b>回看暑假做的方案识别评测集，若深入做出说服力又涉及专门训练/微调模型，对于“怎么选切口才能扎实地产出科研成果”感到比较迷茫。</li>
+          </ul>
+        </article>
+      </div>
+
+      <section class="pr-questions-box" aria-label="希望向老师请教的三个问题">
+        <div class="pr-questions-head">
+          <strong>因此非常希望能向老师请教，并在您的指导下收敛方向</strong>
+          <span>QUESTIONS FOR ADVISOR</span>
+        </div>
+        <div class="pr-questions-list">
+          <div class="pr-q-item">
+            <small>QUESTION 01 · PROBLEM SCOPING</small>
+            <strong>课题切口如何收敛？</strong>
+            <p>在“双语文献库 + 软 MCP / 硬门控 + 持久化实体图记忆”这些想法里，您认为哪个子问题最值得深挖成规范课题？</p>
+          </div>
+          <div class="pr-q-item">
+            <small>QUESTION 02 · LOW-COMPUTE BENCHMARK</small>
+            <strong>低算力下如何设计评测？</strong>
+            <p>面对重型 ML Agent 榜单卡时过高的问题，学术界通常如何构造轻量、高信噪比的中间评测或消融实验来证明架构有效？</p>
+          </div>
+          <div class="pr-q-item">
+            <small>QUESTION 03 · JOINING &amp; COLLABORATION</small>
+            <strong>能否从具体子任务切入？</strong>
+            <p>非常希望能有机会旁听组会或参与您组里的具体小任务，在有讨论、有反馈的科研训练中踏实做出成果。</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <p class="pr-strip reasoning">
+      <strong>坦诚的现状：</strong>有持续读论文、写代码与拆解复杂系统的自驱力，目前最缺的是<strong>规范的科研方法论引导与可落地的评测锚点</strong>。
+    </p>
+  </div>
+</Slide>
